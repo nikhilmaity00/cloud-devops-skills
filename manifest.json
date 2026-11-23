@@ -1,6 +1,6 @@
 {
   "name": "cloud-devops-skills",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Curated Cloud, DevOps, SRE, and Infrastructure skills trimmed and optimized from ECC for Antigravity, Claude Code, and agentic workflows.",
   "categories": [
     "Containers & Orchestration",
@@ -512,6 +512,13 @@
       "category": "Containers & Orchestration",
       "description": "Use when managing an Uncloud cluster — deploying services, configuring Caddy ingress, adding static proxy routes for non-cluster devices, publishing ports, scaling, inspecting logs, or managing machines and volumes with the `uc` CLI.",
       "path": "skills/uncloud/SKILL.md"
+    },
+    {
+      "id": "unslop-ui",
+      "name": "unslop-ui",
+      "category": "UI & Mobile Design Systems",
+      "description": "Strip AI-generated UI copy, decorative chrome (eyebrows, badges, dots, edge stripes) and chart clutter from web pages, apps, and dashboards. Use when asked to polish, declutter, unslop, or humanize UI copy and visual surface.",
+      "path": "skills/unslop-ui/SKILL.md"
     },
     {
       "id": "verification-loop",

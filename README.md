@@ -8,7 +8,7 @@
 
 Modern AI coding agents (such as **Google Antigravity**, **Claude Code**, and **Cursor**) excel when guided by deterministic runbooks, structured checklists, and deep domain context.
 
-While the upstream ECC project contains nearly 300 general-purpose skills (spanning mobile, frontend, social media, ecommerce, legal, etc.), this repository isolates and refines the **75 core skills and 19 specialized agents** strictly relevant to:
+While the upstream ECC project contains nearly 300 general-purpose skills (spanning mobile, frontend, social media, ecommerce, legal, etc.), this repository isolates and refines the **76 core skills and 19 specialized agents** strictly relevant to:
 
 - 🐳 **Containers & Orchestration** (Docker, Kubernetes, lightweight clusters)
 - 🚀 **CI/CD & Deployment Patterns** (Zero-downtime, blue-green, canary verification, release flow)
@@ -161,6 +161,7 @@ While the upstream ECC project contains nearly 300 general-purpose skills (spann
 | [`pulsarnav-ui`](skills/pulsarnav-ui/SKILL.md) | PulsarNav dark-theme Android UI design system: card-based layouts, ViewBinding, Material3, and clean telemetry UI. | Android UI design, dark-theme layout, PulsarNav styling |
 | [`prototype`](skills/prototype/SKILL.md) | Rapid throwaway prototyping: 3 switchable UI variants on one route or interactive logic state-machine player. | UI prototyping, layout exploration, state machine verification |
 | [`open-design-agent-kit`](skills/open-design-agent-kit/SKILL.md) | Comprehensive design agent toolkit: UI/UX architecture, layout prototyping, mobile/web design systems, and token generation. | App design, UI styling, frontend components, design systems |
+| [`unslop-ui`](skills/unslop-ui/SKILL.md) | Strip AI-generated UI copy, decorative chrome (eyebrows, badges, dots, edge stripes) and chart clutter from web pages, apps, and dashboards. | UI cleanup, humanize UI copy, strip AI aesthetics, declutter dashboard |
 
 ---
 
