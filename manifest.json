@@ -1,6 +1,6 @@
 {
   "name": "cloud-devops-skills",
-  "version": "1.7.0",
+  "version": "2.0.0",
   "description": "Curated Cloud, DevOps, SRE, and Infrastructure skills trimmed and optimized from ECC for Antigravity, Claude Code, and agentic workflows.",
   "categories": [
     "Containers & Orchestration",
@@ -13,15 +13,101 @@
     "Software Engineering & Safe Refactoring",
     "Token Optimization & LLM Efficiency",
     "UI & Mobile Design Systems",
-    "Architecture Design & Multi-Agent Review"
+    "Architecture Design & Multi-Agent Review",
+    "Identity & Access Management (IAM)",
+    "Security Auditing & Threat Assessment"
   ],
   "skills": [
+    {
+      "id": "007",
+      "name": "007",
+      "category": "Security Auditing & Threat Assessment",
+      "description": "Security audit, hardening, threat modeling (STRIDE/PASTA), Red/Blue Team, OWASP checks, code review, incident response, and infrastructure security for any project.",
+      "path": "skills/007/SKILL.md"
+    },
+    {
+      "id": "access-review",
+      "name": "access-review",
+      "category": "Identity & Access Management (IAM)",
+      "description": "Conduct periodic access reviews and certifications. Implement access governance and recertification workflows. Use when managing access compliance.",
+      "path": "skills/access-review/SKILL.md"
+    },
+    {
+      "id": "active-directory-attacks",
+      "name": "active-directory-attacks",
+      "category": "Identity & Access Management (IAM)",
+      "description": "Assess Active Directory attack paths using scoped configuration review and controlled synthetic lab validation; identify prerequisites, evidence and mitigations.",
+      "path": "skills/active-directory-attacks/SKILL.md"
+    },
+    {
+      "id": "agentic-actions-auditor",
+      "name": "agentic-actions-auditor",
+      "category": "Security Auditing & Threat Assessment",
+      "description": "Audits GitHub Actions workflows for security vulnerabilities in AI agent integrations including Claude Code Action, Gemini CLI, OpenAI Codex, and GitHub AI Inference. Detects attack vectors where attacker-controlled input reaches AI agents running in CI/CD pipelines, including env var intermediary patterns, direct expression injection, dangerous sandbox configurations, and wildcard user allowlists. Use when reviewing workflow files that invoke AI coding agents, auditing CI/CD pipeline security for prompt injection risks, or evaluating agentic action configurations.",
+      "path": "skills/agentic-actions-auditor/SKILL.md"
+    },
     {
       "id": "automation-audit-ops",
       "name": "automation-audit-ops",
       "category": "Verification & Testing Gates",
       "description": "Evidence-first automation inventory and overlap audit workflow for ECC. Use when the user wants to know which jobs, hooks, connectors, MCP servers, or wrappers are live, broken, redundant, or missing before fixing anything.",
       "path": "skills/automation-audit-ops/SKILL.md"
+    },
+    {
+      "id": "aws-auth",
+      "name": "aws-auth",
+      "category": "Identity & Access Management (IAM)",
+      "description": "Adds user authentication to web and mobile apps with Amazon Cognito (user pools and identity pools) and the AWS Amplify client auth libraries. Covers sign-up/sign-in flows and the login page (Cognito-hosted UI / managed login), MFA, password policies, OAuth 2.0 / OIDC flows (auth-code + PKCE, client credentials), social/SAML federation, tokens (ID/access/refresh, rotation, revocation, storage), Cognito Lambda triggers, identity pools (temp AWS creds), and gating API Gateway (or ALB) routes to signed-in users via Cognito/JWT authorizers. Applies when adding a login or sign-up page, configuring a user pool or app client, choosing user pool vs identity pool, wiring social/SAML, refreshing tokens, requiring sign-in on an API Gateway or ALB, or debugging redirect_uri/token/MFA/CORS/federation errors. Does NOT cover Amplify Gen2 backend definitions (defineAuth, npx ampx → aws-amplify), IAM/STS/Identity Center (→ aws-iam), or API Gateway/Lambda resource config beyond the authorizer (→ aws-serverless).",
+      "path": "skills/aws-auth/SKILL.md"
+    },
+    {
+      "id": "aws-cloudtrail",
+      "name": "aws-cloudtrail",
+      "category": "Cloud & Infrastructure Security",
+      "description": "Configure AWS CloudTrail for audit logging. Set up organization trails and event analysis. Use when auditing AWS activity.",
+      "path": "skills/aws-cloudtrail/SKILL.md"
+    },
+    {
+      "id": "aws-iam",
+      "name": "aws-iam",
+      "category": "Identity & Access Management (IAM)",
+      "description": "Provides verified corrections for IAM behaviors that AI agents frequently get wrong — policy evaluation edge cases, trust policy gotchas, STS session limits, Organizations quirks, and SAML/MFA specifics. Also provides structured workflows for IAM role management and baseline policy generation from application source code or a Terraform plan JSON. Covers condition operator safety (ForAnyValue/ForAllValues with Null checks), bucket policy deny patterns (VPC endpoint restrictions, org paths), confused deputy protection, and service role creation for AWS services (Glue, CloudTrail, Lambda, ECS, etc.) with aws:SourceAccount/aws:SourceArn trust conditions. Applies when creating IAM roles, writing IAM or bucket policies, generating policies from application source code or a Terraform plan JSON, working with STS, Organizations, or condition operators, or any task needing a service or execution role. Does not cover non-IAM authorization like Cognito user-pool policies or app-level RBAC.",
+      "path": "skills/aws-iam/SKILL.md"
+    },
+    {
+      "id": "aws-secrets-manager",
+      "name": "aws-secrets-manager",
+      "category": "Cloud & Infrastructure Security",
+      "description": "Secret safety for AWS Secrets Manager, secret management, credentials, API keys, tokens, and passwords. Prevents AI agents from directly fetching secret values and teaches runtime dynamic references with asm-exec so plaintext never enters the LLM context window.",
+      "path": "skills/aws-secrets-manager/SKILL.md"
+    },
+    {
+      "id": "aws-security",
+      "name": "aws-security",
+      "category": "Cloud & Infrastructure Security",
+      "description": "AWS security service suitability, coverage and cost recommendations: WAF/origin overlap, AWS Network Firewall inspection coverage and policy review, VPC endpoint, Transit Gateway/Cloud WAN segmentation and DNS Firewall security-control suitability, certificate renewal ownership and monitoring, incident response triage ownership, centralized security log store (CloudWatch or Security Lake). Also factual configuration, findings, data sources and severity scoring for GuardDuty, Inspector, Security Hub V2/OCSF (Exposure, connectors, automation), Security Hub CSPM/ASFF (standards, controls), Macie, Detective, Security Lake, AWS Security Incident Response membership and case coverage, and Organizations security policies. Applies to advisory security-service choices even when one service is named. Implementation, rule or code authoring, deployment, scans and troubleshooting outside these factual procedures belong to specialist skills. Supports local AWS CLI and AWS MCP.",
+      "path": "skills/aws-security/SKILL.md"
+    },
+    {
+      "id": "aws-well-architected-review",
+      "name": "aws-well-architected-review",
+      "category": "Cloud & Infrastructure Security",
+      "description": "Performs a full AWS Well-Architected Framework review evaluating every framework question across all pillars discovered from the live AWS documentation by analyzing code, IaC, and configurations to produce evidence-backed findings with Eisenhower-prioritized remediation. Supports full reviews (every framework best practice with BP ID citations), quick reviews (question-level), pillar-scoped reviews, and lens-specific reviews using lenses discovered from the live AWS documentation. Also turns findings or named best practices into guardrails mapped to BP IDs (Config rules, CloudWatch alarms, permissions boundaries, SCPs, cfn-guard, CDK Aspects), deployed on user confirmation and verified. Triggers on mentions of Well-Architected review, WA review, WAR, WAFR, pillar assessment, architecture review, workload assessment, cloud readiness evaluation, or Well-Architected guardrails. Does not apply to learning WA concepts without assessing a workload, ADRs, or migration readiness assessments.",
+      "path": "skills/aws-well-architected-review/SKILL.md"
+    },
+    {
+      "id": "azure-keyvault",
+      "name": "azure-keyvault",
+      "category": "Cloud & Infrastructure Security",
+      "description": "Manage secrets and certificates in Azure Key Vault. Configure access policies, integrate with Azure services, and implement secure secret management. Use when managing secrets in Azure environments.",
+      "path": "skills/azure-keyvault/SKILL.md"
+    },
+    {
+      "id": "azure-monitor-audit",
+      "name": "azure-monitor-audit",
+      "category": "Cloud & Infrastructure Security",
+      "description": "Configure Azure Monitor and Activity Log for auditing. Set up diagnostic settings and log analytics. Use when auditing Azure activity.",
+      "path": "skills/azure-monitor-audit/SKILL.md"
     },
     {
       "id": "canary-watch",
@@ -129,6 +215,13 @@
       "path": "skills/caveman-stats/SKILL.md"
     },
     {
+      "id": "cis-benchmarks",
+      "name": "cis-benchmarks",
+      "category": "Cloud & Infrastructure Security",
+      "description": "Audit and remediate CIS benchmark violations. Use automated tools to assess compliance and implement hardening recommendations. Use when meeting compliance requirements or implementing security baselines.",
+      "path": "skills/cis-benchmarks/SKILL.md"
+    },
+    {
       "id": "cisco-ios-patterns",
       "name": "cisco-ios-patterns",
       "category": "Networking, Homelab & Systems",
@@ -136,11 +229,25 @@
       "path": "skills/cisco-ios-patterns/SKILL.md"
     },
     {
+      "id": "cloud-iam-deep",
+      "name": "cloud-iam-deep",
+      "category": "Identity & Access Management (IAM)",
+      "description": "Cloud IAM red-team attack chain across AWS, Azure, GCP",
+      "path": "skills/cloud-iam-deep/SKILL.md"
+    },
+    {
       "id": "cloud-infrastructure-security",
       "name": "cloud-infrastructure-security",
       "category": "Cloud & Infrastructure Security",
       "description": "Cloud security checklist for AWS, Cloudflare, IAM least-privilege, CI/CD pipelines, secret management, and Infrastructure as Code. Use when deploying to cloud platforms, configuring cloud infrastructure, managing IAM policies, setting up logging/monitoring, or auditing cloud environments.",
       "path": "skills/cloud-infrastructure-security/SKILL.md"
+    },
+    {
+      "id": "cloudflare-zero-trust",
+      "name": "cloudflare-zero-trust",
+      "category": "Cloud & Infrastructure Security",
+      "description": "Protect internal apps with Cloudflare Access, device posture, and Zero Trust policies.",
+      "path": "skills/cloudflare-zero-trust/SKILL.md"
     },
     {
       "id": "codebase-design",
@@ -169,6 +276,13 @@
       "category": "CI/CD & Deployment Strategies",
       "description": "Deployment workflows, CI/CD pipeline patterns, Docker containerization, health checks, rollback strategies, and production readiness checklists for web applications. Use when setting up CI/CD, containerizing an app, or checking production readiness before a release.",
       "path": "skills/deployment-patterns/SKILL.md"
+    },
+    {
+      "id": "differential-review",
+      "name": "differential-review",
+      "category": "Security Auditing & Threat Assessment",
+      "description": "Performs security-focused differential review of code changes. Adapts analysis depth to codebase size, uses git blame for context, calculates blast radius by counting callers, checks test coverage of modified code, and generates a markdown report. Use when reviewing a PR, commit, or diff for security vulnerabilities, checking whether a change re-introduces a previously fixed bug, asking what else a change could break, or finding which modified code has no test covering it.",
+      "path": "skills/differential-review/SKILL.md"
     },
     {
       "id": "docker-patterns",
@@ -255,11 +369,32 @@
       "path": "skills/excel-master/SKILL.md"
     },
     {
+      "id": "fix-review",
+      "name": "fix-review",
+      "category": "Security Auditing & Threat Assessment",
+      "description": "Verify fix commits address audit findings without new bugs",
+      "path": "skills/fix-review/SKILL.md"
+    },
+    {
       "id": "flox-environments",
       "name": "flox-environments",
       "category": "Networking, Homelab & Systems",
       "description": "Create reproducible, cross-platform (macOS/Linux) development environments with Flox, a declarative Nix-based environment manager. Use when setting up project toolchains, installing system-level dependencies (compilers, databases, native libs), pinning exact package versions for a team, onboarding developers, running local services (PostgreSQL, Redis, Kafka), or solving 'works on my machine' problems — including agent/vibe-coding setups that need project-scoped tools without sudo. Also use when the user mentions .flox/, manifest.toml, flox activate, or FloxHub.",
       "path": "skills/flox-environments/SKILL.md"
+    },
+    {
+      "id": "gcp-audit-logs",
+      "name": "gcp-audit-logs",
+      "category": "Cloud & Infrastructure Security",
+      "description": "Configure GCP Cloud Audit Logs for compliance. Set up log routing and BigQuery analysis. Use when auditing GCP activity.",
+      "path": "skills/gcp-audit-logs/SKILL.md"
+    },
+    {
+      "id": "gcp-secret-manager",
+      "name": "gcp-secret-manager",
+      "category": "Cloud & Infrastructure Security",
+      "description": "Secure secrets in Google Cloud Secret Manager. Configure IAM policies, integrate with GKE, and manage secret versions. Use when managing secrets in GCP environments.",
+      "path": "skills/gcp-secret-manager/SKILL.md"
     },
     {
       "id": "git-workflow",
@@ -288,6 +423,13 @@
       "category": "Software Engineering & Safe Refactoring",
       "description": "Relentlessly interview the user to stress-test a plan, decision, or architecture using a branching design tree with recommended options.",
       "path": "skills/grilling/SKILL.md"
+    },
+    {
+      "id": "hashicorp-vault",
+      "name": "hashicorp-vault",
+      "category": "Cloud & Infrastructure Security",
+      "description": "Manage secrets and PKI with HashiCorp Vault. Configure secret engines, authentication methods, and policies. Use when implementing centralized secrets management, dynamic credentials, or certificate management.",
+      "path": "skills/hashicorp-vault/SKILL.md"
     },
     {
       "id": "homelab-network-readiness",
@@ -325,11 +467,46 @@
       "path": "skills/homelab-wireguard-vpn/SKILL.md"
     },
     {
+      "id": "hunt-auth-bypass",
+      "name": "hunt-auth-bypass",
+      "category": "Identity & Access Management (IAM)",
+      "description": "Hunting skill for auth bypass vulnerabilities.",
+      "path": "skills/hunt-auth-bypass/SKILL.md"
+    },
+    {
+      "id": "hunt-cloud-misconfig",
+      "name": "hunt-cloud-misconfig",
+      "category": "Cloud & Infrastructure Security",
+      "description": "Hunt cloud / infrastructure misconfigurations.",
+      "path": "skills/hunt-cloud-misconfig/SKILL.md"
+    },
+    {
+      "id": "hunt-oauth",
+      "name": "hunt-oauth",
+      "category": "Identity & Access Management (IAM)",
+      "description": "Hunting skill for oauth vulnerabilities. Built from 19 public bug bounty reports. Use when hunting oauth on any target.",
+      "path": "skills/hunt-oauth/SKILL.md"
+    },
+    {
+      "id": "identity-access-management",
+      "name": "identity-access-management",
+      "category": "Identity & Access Management (IAM)",
+      "description": "Set up and manage SSO, SCIM provisioning, and MFA for startup teams using Google Workspace, Okta, or Azure AD. Use when centralizing authentication, onboarding SSO, or meeting compliance requirements.",
+      "path": "skills/identity-access-management/SKILL.md"
+    },
+    {
       "id": "investigate-first",
       "name": "investigate-first",
       "category": "Software Engineering & Safe Refactoring",
       "description": "Diagnose ambiguous failures before editing. Use for unknown causes, intermittent behavior, performance regressions, or investigations needing evidence-ranked hypotheses.",
       "path": "skills/investigate-first/SKILL.md"
+    },
+    {
+      "id": "kubernetes-hardening",
+      "name": "kubernetes-hardening",
+      "category": "Cloud & Infrastructure Security",
+      "description": "Implement Kubernetes security contexts, Pod Security Standards, and network policies. Secure cluster components and workloads. Use when hardening Kubernetes deployments or meeting security compliance.",
+      "path": "skills/kubernetes-hardening/SKILL.md"
     },
     {
       "id": "kubernetes-patterns",
@@ -351,6 +528,13 @@
       "category": "Software Engineering & Safe Refactoring",
       "description": "Build feature work with high overbuilding risk. Use for new behavior, product slices, or integrations where repository reuse, strict scope, and an explicit stop condition matter.",
       "path": "skills/lean-build/SKILL.md"
+    },
+    {
+      "id": "m365-entra-attack",
+      "name": "m365-entra-attack",
+      "category": "Identity & Access Management (IAM)",
+      "description": "Microsoft 365 / Entra ID red-team attack chain",
+      "path": "skills/m365-entra-attack/SKILL.md"
     },
     {
       "id": "megacave",
@@ -395,11 +579,25 @@
       "path": "skills/network-interface-health/SKILL.md"
     },
     {
+      "id": "okta-attack",
+      "name": "okta-attack",
+      "category": "Identity & Access Management (IAM)",
+      "description": "Okta-as-IdP red-team attack chain",
+      "path": "skills/okta-attack/SKILL.md"
+    },
+    {
       "id": "open-design-agent-kit",
       "name": "open-design-agent-kit",
       "category": "UI & Mobile Design Systems",
       "description": "Comprehensive design agent toolkit for UI/UX architecture, layout prototyping, mobile/web component design systems, and token generation. Use whenever creating, styling, redesigning, or auditing app interfaces.",
       "path": "skills/open-design-agent-kit/SKILL.md"
+    },
+    {
+      "id": "policy-as-code",
+      "name": "policy-as-code",
+      "category": "Cloud & Infrastructure Security",
+      "description": "Implement policy as code with OPA, Sentinel, and Kyverno. Automate policy enforcement in CI/CD and infrastructure. Use when enforcing compliance through automation.",
+      "path": "skills/policy-as-code/SKILL.md"
     },
     {
       "id": "postgres-patterns",
@@ -444,6 +642,20 @@
       "path": "skills/redis-patterns/SKILL.md"
     },
     {
+      "id": "saas-authorization",
+      "name": "saas-authorization",
+      "category": "Identity & Access Management (IAM)",
+      "description": "Adding sign-in, a role, a route that touches data, API tokens, a webhook or job, or 'is this secure': who may do what in a multi-tenant SaaS.",
+      "path": "skills/saas-authorization/SKILL.md"
+    },
+    {
+      "id": "saas-security-posture",
+      "name": "saas-security-posture",
+      "category": "Cloud & Infrastructure Security",
+      "description": "Audit and harden your SaaS tool stack — enforce SSO, review OAuth grants, manage shadow IT, and secure admin accounts across Slack, GitHub, Google Workspace, and AWS. Use when tightening security across company SaaS tools.",
+      "path": "skills/saas-security-posture/SKILL.md"
+    },
+    {
       "id": "safe-refactor",
       "name": "safe-refactor",
       "category": "Software Engineering & Safe Refactoring",
@@ -458,6 +670,13 @@
       "path": "skills/safety-guard/SKILL.md"
     },
     {
+      "id": "security-audit",
+      "name": "security-audit",
+      "category": "Security Auditing & Threat Assessment",
+      "description": "Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons. Use for security questions, focused reviews, vulnerability research, security audits, or pen tests. Run the complete workflow only for explicit codebase audit or pen-test requests, full/comprehensive/end-to-end reviews, or requested report artifacts.",
+      "path": "skills/security-audit/SKILL.md"
+    },
+    {
       "id": "security-review",
       "name": "security-review",
       "category": "Cloud & Infrastructure Security",
@@ -470,6 +689,13 @@
       "category": "Cloud & Infrastructure Security",
       "description": "Scan your Claude Code configuration (.claude/ directory) for security vulnerabilities, misconfigurations, and injection risks using AgentShield. Checks CLAUDE.md, settings.json, MCP servers, hooks, and agent definitions. Use when auditing a .claude/ directory — CLAUDE.md, settings.json, MCP servers, hooks, or agent definitions.",
       "path": "skills/security-scan/SKILL.md"
+    },
+    {
+      "id": "supply-chain-risk-auditor",
+      "name": "supply-chain-risk-auditor",
+      "category": "Security Auditing & Threat Assessment",
+      "description": "Audits a project's dependencies for supply-chain risk: version-matched advisories for direct dependencies and the full lockfile tree, abandoned or archived upstreams, npm publisher concentration, and install-time script execution. Use when asked to audit dependencies, assess supply-chain or third-party package risk, or review a dependency tree before an engagement.",
+      "path": "skills/supply-chain-risk-auditor/SKILL.md"
     },
     {
       "id": "surgical-patch",
@@ -498,6 +724,13 @@
       "category": "Networking, Homelab & Systems",
       "description": "Evidence-first repo execution workflow for ECC. Use when the user wants a command run, a repo checked, a CI failure debugged, or a narrow fix pushed with exact proof of what was executed and verified.",
       "path": "skills/terminal-ops/SKILL.md"
+    },
+    {
+      "id": "threat-modeling",
+      "name": "threat-modeling",
+      "category": "Security Auditing & Threat Assessment",
+      "description": "Conduct threat modeling using STRIDE methodology. Identify threats, assess risks, and design security controls. Use when designing secure systems or assessing application security.",
+      "path": "skills/threat-modeling/SKILL.md"
     },
     {
       "id": "ultracave",
@@ -547,6 +780,13 @@
       "category": "Token Optimization & LLM Efficiency",
       "description": "Authoring guide for agent skills and instructions: context pointers, progressive disclosure, context load vs cognitive load, and verifiable completion criteria.",
       "path": "skills/writing-for-agents/SKILL.md"
+    },
+    {
+      "id": "zero-trust",
+      "name": "zero-trust",
+      "category": "Cloud & Infrastructure Security",
+      "description": "Implement zero-trust network architecture. Configure identity-based access, micro-segmentation, and continuous verification. Use when implementing modern security architectures.",
+      "path": "skills/zero-trust/SKILL.md"
     }
   ]
 }

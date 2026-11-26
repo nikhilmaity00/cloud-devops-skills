@@ -8,11 +8,13 @@
 
 Modern AI coding agents (such as **Google Antigravity**, **Claude Code**, and **Cursor**) excel when guided by deterministic runbooks, structured checklists, and deep domain context.
 
-While the upstream ECC project contains nearly 300 general-purpose skills (spanning mobile, frontend, social media, ecommerce, legal, etc.), this repository isolates and refines the **76 core skills and 19 specialized agents** strictly relevant to:
+While the upstream ECC project contains nearly 300 general-purpose skills (spanning mobile, frontend, social media, ecommerce, legal, etc.), this repository isolates and refines the **110 core skills and 19 specialized agents** strictly relevant to:
 
+- 🪪 **Identity & Access Management (IAM)** (AWS IAM, Cognito, Enterprise SSO/SCIM, Okta, Entra ID, AD, OAuth/OIDC, access reviews)
 - 🐳 **Containers & Orchestration** (Docker, Kubernetes, lightweight clusters)
 - 🚀 **CI/CD & Deployment Patterns** (Zero-downtime, blue-green, canary verification, release flow)
-- 🔐 **Cloud & Infrastructure Security** (IAM least-privilege, secret management, config audits, safety guards)
+- 🔐 **Cloud & Infrastructure Security** (Zero Trust, Policy-as-Code, Vault/KMS/Secrets, CloudTrail/Audit Logs, CIS & K8s hardening)
+- 🔍 **Security Auditing & Threat Assessment** (Cloudflare 6-phase audit, Trail of Bits CI/CD & diff review, STRIDE threat modeling, red-team validation)
 - 🌐 **Networking, Systems & Homelab** (BGP, IOS/Cisco, SSH automation, WireGuard, Pi-hole, VLANs)
 - 📈 **Observability, Reliability & SRE** (Grafana/SigNoz dashboards, p99 latency optimization, production audits)
 - 🗄️ **Database & Persistence Ops** (PostgreSQL DBA, Redis distributed caching/locks, zero-downtime migrations)
@@ -56,6 +58,22 @@ While the upstream ECC project contains nearly 300 general-purpose skills (spann
 | [`security-review`](skills/security-review/SKILL.md) | Comprehensive checklist for authn/authz, input sanitization, API endpoints, tokens, CORS, and TLS. | API security review, secret hygiene, security hardening |
 | [`security-scan`](skills/security-scan/SKILL.md) | Scans agent configs and project workspaces for secret leaks, vulnerable dependencies, and misconfigurations. | Config security scan, prompt injection & secret leakage audit |
 | [`safety-guard`](skills/safety-guard/SKILL.md) | Guardrails against destructive operations (`rm -rf`, `git push --force`, database drop, destructive cloud commands). | Destructive command interception, blast-radius mitigation |
+| [`aws-security`](skills/aws-security/SKILL.md) | Official AWS Security posture & findings guidance: GuardDuty, Security Hub (OCSF/CSPM), Inspector, Macie, Detective, Security Lake. | AWS security posture, GuardDuty/Security Hub triage, Organizations policies |
+| [`aws-well-architected-review`](skills/aws-well-architected-review/SKILL.md) | AWS Well-Architected Framework review and enforceable guardrails (SCPs, permissions boundaries, Config rules, `cfn-guard`). | Well-Architected review, pillar assessment, AWS guardrails |
+| [`aws-secrets-manager`](skills/aws-secrets-manager/SKILL.md) | AWS Secrets Manager retrieval, `asm-exec` injection, secret rotation, and IAM-scoped access. | AWS secrets rotation, secure secret injection |
+| [`hashicorp-vault`](skills/hashicorp-vault/SKILL.md) | HashiCorp Vault dynamic secrets, PKI/SSH engines, K8s/AWS/OIDC auth, policies, and auto-unseal. | Vault setup, dynamic credentials, PKI secrets engine |
+| [`azure-keyvault`](skills/azure-keyvault/SKILL.md) | Azure Key Vault RBAC vs access policies, Managed Identity access, HSM keys, and private endpoints. | Azure Key Vault, Managed Identity secrets, key rotation |
+| [`gcp-secret-manager`](skills/gcp-secret-manager/SKILL.md) | GCP Secret Manager IAM bindings, Workload Identity Federation, rotation, and CMEK. | GCP secrets, Workload Identity access |
+| [`zero-trust`](skills/zero-trust/SKILL.md) | Zero-Trust architecture: identity-based access, micro-segmentation, continuous verification, mTLS, and workload identity. | Zero-trust design, mTLS, micro-segmentation |
+| [`cloudflare-zero-trust`](skills/cloudflare-zero-trust/SKILL.md) | Cloudflare Access, Tunnel, Gateway, device posture checks, and IdP integration. | Cloudflare Zero Trust, Access policies, Tunnel setup |
+| [`policy-as-code`](skills/policy-as-code/SKILL.md) | OPA/Rego, Kyverno, Conftest, and Terraform policy gates for automated compliance enforcement. | OPA Rego, Kyverno policies, IaC guardrails |
+| [`aws-cloudtrail`](skills/aws-cloudtrail/SKILL.md) | AWS CloudTrail audit logging, IAM/STS event correlation, CloudTrail Lake queries, and tamper protection. | CloudTrail investigation, IAM event auditing |
+| [`gcp-audit-logs`](skills/gcp-audit-logs/SKILL.md) | GCP Cloud Audit Logs (Admin Activity, Data Access, Policy Denied) and IAM monitoring sinks. | GCP audit logging, service account activity |
+| [`azure-monitor-audit`](skills/azure-monitor-audit/SKILL.md) | Azure Activity Logs, Entra ID sign-in/audit logs, Diagnostic Settings, and KQL security queries. | Azure audit logs, Entra sign-in queries |
+| [`kubernetes-hardening`](skills/kubernetes-hardening/SKILL.md) | Kubernetes security hardening: RBAC least privilege, Pod Security Standards, NetworkPolicies, and admission control. | K8s RBAC hardening, Pod Security Standards |
+| [`cis-benchmarks`](skills/cis-benchmarks/SKILL.md) | CIS Benchmark hardening and compliance validation for cloud foundations, Kubernetes, and Linux hosts. | CIS hardening, baseline compliance checks |
+| [`saas-security-posture`](skills/saas-security-posture/SKILL.md) | SaaS Security Posture Management (SSPM): OAuth app governance, third-party integrations, and shadow IT controls. | SSPM audit, SaaS OAuth permissions, posture checks |
+| [`hunt-cloud-misconfig`](skills/hunt-cloud-misconfig/SKILL.md) | Cloud infrastructure misconfiguration hunting across AWS, Azure, and GCP (exposure, SSRF, IAM drift). | Cloud misconfiguration audit, metadata SSRF checks |
 
 ---
 
@@ -176,6 +194,38 @@ While the upstream ECC project contains nearly 300 general-purpose skills (spann
 | [`egm-resolve`](skills/egm-resolve/SKILL.md) | Ingests flat deficiency reports from concurrent Goldfish reviewers and applies automated fixes. | `/egm-resolve`, apply reviewer fixes, resolve design feedback |
 | [`egm-review`](skills/egm-review/SKILL.md) | Orchestrates the 5-phase EGM Goldfish Review Protocol for design documents and technical plans. | `/egm-review`, design document review, plan stress-testing |
 | [`egm-review-loop`](skills/egm-review-loop/SKILL.md) | Automated multi-agent review loop auditing documents against qualitative standards and structural templates. | `/egm-review-loop`, document audit, template compliance |
+
+---
+
+### 12. Identity & Access Management (IAM)
+
+| Skill | Description | Key Triggers |
+| :--- | :--- | :--- |
+| [`aws-iam`](skills/aws-iam/SKILL.md) | Official AWS IAM engineering & pitfall guardrails: condition operator safety, confused deputy protection, STS limits, and policy generation. | AWS IAM roles, trust policies, least-privilege policies, SCPs |
+| [`aws-auth`](skills/aws-auth/SKILL.md) | Amazon Cognito user/identity pools, OAuth 2.0/OIDC (PKCE), SAML federation, passkeys, and token lifecycle. | Cognito auth, OAuth/OIDC flows, federation, API Gateway authz |
+| [`identity-access-management`](skills/identity-access-management/SKILL.md) | Enterprise SSO (SAML/OIDC), SCIM provisioning, MFA enforcement, and access governance across Okta, Google Workspace, and Entra ID. | Enterprise SSO, SCIM lifecycle, Okta/Entra/Workspace IAM |
+| [`saas-authorization`](skills/saas-authorization/SKILL.md) | Multi-tenant SaaS authorization architecture: RBAC/ABAC, tenant isolation, API tokens, and webhook boundaries. | SaaS authz, multi-tenant RBAC, permission boundaries |
+| [`access-review`](skills/access-review/SKILL.md) | Periodic IAM access reviews and recertification workflows across AWS IAM, GitHub, and Okta for SOC 2 / ISO 27001. | Quarterly access review, stale credentials, recertification |
+| [`cloud-iam-deep`](skills/cloud-iam-deep/SKILL.md) | Multi-cloud IAM privilege escalation and attack-path validation across AWS, Azure, and GCP. | Cloud IAM attack paths, `PassRole` escalation, cross-account audit |
+| [`m365-entra-attack`](skills/m365-entra-attack/SKILL.md) | Microsoft 365 / Entra ID security assessment: Conditional Access gaps, OAuth app consent abuse, and hybrid identity paths. | Entra ID assessment, Conditional Access review, Azure AD security |
+| [`okta-attack`](skills/okta-attack/SKILL.md) | Okta-as-IdP security assessment: SAML/SSO flaws, API token scope abuse, MFA recovery, and SCIM gaps. | Okta security review, IdP assessment, SAML assertion audit |
+| [`active-directory-attacks`](skills/active-directory-attacks/SKILL.md) | Active Directory attack-path and configuration assessment (BloodHound, Kerberos, ADCS escalation, and mitigations). | Active Directory audit, BloodHound paths, ADCS hardening |
+| [`hunt-oauth`](skills/hunt-oauth/SKILL.md) | OAuth 2.0 / OIDC vulnerability hunting (`redirect_uri` bypass, state/PKCE flaws, token leakage, scope escalation). | OAuth audit, OIDC security testing, token leak checks |
+| [`hunt-auth-bypass`](skills/hunt-auth-bypass/SKILL.md) | Authentication and session boundary bypass validation (JWT flaws, SAML/SSO bugs, IDOR/BOLA, MFA bypass). | Auth bypass audit, JWT validation, session boundary check |
+
+---
+
+### 13. Security Auditing & Threat Assessment
+
+| Skill | Description | Key Triggers |
+| :--- | :--- | :--- |
+| [`security-audit`](skills/security-audit/SKILL.md) | Cloudflare's MIT 6-phase evidence-first security audit workflow with independent candidate validation and Markdown/JSON reporting. | Full codebase security audit, cloud/auth review, pen-test prep |
+| [`agentic-actions-auditor`](skills/agentic-actions-auditor/SKILL.md) | Trail of Bits static security analyzer for GitHub Actions and AI agent CI/CD workflows (prompt/env injection, OIDC permissions). | GitHub Actions security, CI/CD agent audit, workflow review |
+| [`fix-review`](skills/fix-review/SKILL.md) | Trail of Bits verification workflow ensuring remediation commits fully resolve audit findings without regressions. | Fix commit verification, remediation validation |
+| [`differential-review`](skills/differential-review/SKILL.md) | Trail of Bits security-focused PR and diff review methodology (adversarial checks, blast radius, pattern matching). | Security PR review, differential security audit |
+| [`supply-chain-risk-auditor`](skills/supply-chain-risk-auditor/SKILL.md) | Trail of Bits supply-chain risk auditor inspecting dependencies, build scripts, and third-party packages. | Supply-chain audit, dependency risk, build script review |
+| [`007`](skills/007/SKILL.md) | Comprehensive Red/Blue team security audit, STRIDE/PASTA threat modeling, OWASP checks, and infrastructure hardening playbook. | Full security review, STRIDE/PASTA, OWASP checklists |
+| [`threat-modeling`](skills/threat-modeling/SKILL.md) | Structured cloud and application threat modeling (STRIDE, data flow diagrams, trust boundaries, and mitigations). | Threat model, trust boundary analysis, architecture risk |
 
 ---
 
