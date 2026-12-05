@@ -8,7 +8,7 @@
 
 Modern AI coding agents (such as **Google Antigravity**, **Claude Code**, and **Cursor**) excel when guided by deterministic runbooks, structured checklists, and deep domain context.
 
-While the upstream ECC project contains nearly 300 general-purpose skills (spanning mobile, frontend, social media, ecommerce, legal, etc.), this repository isolates and refines the **111 core skills and 19 specialized agents** strictly relevant to:
+While the upstream ECC project contains nearly 300 general-purpose skills (spanning mobile, frontend, social media, ecommerce, legal, etc.), this repository isolates and refines the **133 core skills and 19 specialized agents** strictly relevant to:
 
 - 🪪 **Identity & Access Management (IAM)** (AWS IAM, Cognito, Enterprise SSO/SCIM, Okta, Entra ID, AD, OAuth/OIDC, access reviews)
 - 🐳 **Containers & Orchestration** (Docker, Kubernetes, lightweight clusters)
@@ -46,6 +46,8 @@ While the upstream ECC project contains nearly 300 general-purpose skills (spann
 | [`canary-watch`](skills/canary-watch/SKILL.md) | Automated post-deployment smoke verification: HTTP endpoints, SSE streams, assets, and error spikes. | Post-deploy checks, release verification, smoke tests |
 | [`github-ops`](skills/github-ops/SKILL.md) | Repository operations via GitHub CLI (`gh`): CI status monitoring, PR review pipelines, releases, issue triage. | GitHub Actions automation, PR lifecycle, release drafting |
 | [`git-workflow`](skills/git-workflow/SKILL.md) | Git branching models, conventional commits, history cleanup, merge vs rebase, and conflict resolution. | Branch strategy, release tagging, squash/rebase workflows |
+| [`using-git-worktrees`](skills/using-git-worktrees/SKILL.md) | Isolated git worktrees for parallel feature branches with clean test-baseline verification. | Feature isolation, parallel branches, clean workspace setup |
+| [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md) | Structured integration gate for completed branches: verify tests, choose merge/PR/keep/discard, clean up. | Branch completion, PR vs local merge, worktree cleanup |
 | [`wizard`](skills/wizard/SKILL.md) | Generates interactive bash wizards with consistent terminal UX for manual setup, CI secrets, and cutovers. | Manual cloud setup, CI secret generation, migrations |
 
 ---
@@ -128,6 +130,9 @@ While the upstream ECC project contains nearly 300 general-purpose skills (spann
 | [`automation-audit-ops`](skills/automation-audit-ops/SKILL.md) | Evidence-first inventory of background jobs, hooks, and connectors to identify overlaps or failures. | Cron job audit, automation cleanup, redundant job detection |
 | [`verify-and-stop`](skills/verify-and-stop/SKILL.md) | Prove existing work meets acceptance conditions without expanding scope. | Last-mile proof, validation-only tasks, completion checks |
 | [`tdd`](skills/tdd/SKILL.md) | Test-driven development loop: red-green-refactor at public seams, vertical tracer-bullet slices. | Test-driven dev, red-green loop, unit/integration testing |
+| [`test-value`](skills/test-value/SKILL.md) | Audits test suites for real bug-catching value vs slow, flaky, redundant, or mock-heavy test bloat. | Test suite audit, flaky/slow test cleanup, high-signal tests |
+| [`doubt-driven-development`](skills/doubt-driven-development/SKILL.md) | Fresh-context adversarial review gate that challenges non-trivial decisions before merging or trusting output. | Adversarial verification, assumption checking, high-risk changes |
+| [`requesting-code-review`](skills/requesting-code-review/SKILL.md) | Pre-merge verification discipline: dispatch focused review before shipping major features or PRs. | Pre-merge review, task completion gate, PR verification |
 
 ---
 
@@ -145,6 +150,14 @@ While the upstream ECC project contains nearly 300 general-purpose skills (spann
 | [`grill-me`](skills/grill-me/SKILL.md) | A relentless interview to sharpen a plan, architecture, or design before implementation (alias to grilling). | `/grill-me`, plan interview, design stress-testing |
 | [`project-blueprint`](skills/project-blueprint/SKILL.md) | Structured project initialization: plans and maintains the 6 core docs (PRD, ARCHITECTURE, RULES, DESIGN, TASKS, MEMORY). | Project planning, scaffolding docs, PRD, architecture, tasks |
 | [`rust-anything`](skills/rust-anything/SKILL.md) | Port or migrate multi-language code/apps to Rust with behavior-recorded diffing & gates, or build new Rust CLIs spec-first. | New Rust CLIs/apps, hot-path optimization, TS/Python/Go/C migration to Rust |
+| [`systematic-debugging`](skills/systematic-debugging/SKILL.md) | Root-cause-first debugging protocol with defense-in-depth and condition-based waiting before proposing fixes. | Bug triage, flaky test debugging, root-cause tracing |
+| [`executing-plans`](skills/executing-plans/SKILL.md) | Batch execution of written implementation plans with explicit verification checkpoints and review gates. | Plan execution, checkpointed delivery, spec implementation |
+| [`writing-plans`](skills/writing-plans/SKILL.md) | Writes detailed, verifiable multi-step implementation plans before touching code. | Spec-to-plan breakdown, task sequencing, pre-code planning |
+| [`receiving-code-review`](skills/receiving-code-review/SKILL.md) | Technical verification discipline when handling review comments—verify before agreeing or patching. | Code review response, feedback triage, technical rigor |
+| [`improve-codebase-architecture`](skills/improve-codebase-architecture/SKILL.md) | Scans a codebase for deep-module refactoring opportunities with concrete seam proposals. | Architecture audit, module deepening, interface simplification |
+| [`domain-modeling`](skills/domain-modeling/SKILL.md) | Sharpens domain vocabulary, boundaries, glossaries, and ADRs for complex systems. | Domain vocabulary, bounded contexts, glossary & ADR authoring |
+| [`code-simplification`](skills/code-simplification/SKILL.md) | Simplifies code for clarity and maintainability without changing external behavior. | Complexity reduction, readability cleanup, post-build polish |
+| [`mcp-builder`](skills/mcp-builder/SKILL.md) | Guide for building production-grade MCP (Model Context Protocol) servers in Python or TypeScript. | Custom MCP server creation, tool design, MCP evaluation |
 | [`excel-master`](skills/excel-master/SKILL.md) | Professional spreadsheet design and formatting following Morgan Stanley standards (pure openpyxl, 12 color themes). | Create excel, beautify spreadsheet, export xlsx, Wall Street format |
 
 ---
@@ -170,6 +183,12 @@ While the upstream ECC project contains nearly 300 general-purpose skills (spann
 | [`megacave`](skills/megacave/SKILL.md) | Classical Chinese (文言文) ultra-compact register for maximum screen brevity. | `/megacave`, `/caveman wenyan` |
 | [`ultracave`](skills/ultracave/SKILL.md) | Maximum compression mode: fragments, single words, zero redundant facts. | `/ultracave`, `/caveman ultra` |
 | [`writing-for-agents`](skills/writing-for-agents/SKILL.md) | Authoring runbook for agent skills: context pointers, progressive disclosure, and completion criteria. | Writing skills, custom instructions, agent optimization |
+| [`ponytail`](skills/ponytail/SKILL.md) | Lazy senior dev mode: solves the whole problem with the minimum new code and zero over-engineering. | Minimal code, anti-bloat, YAGNI discipline |
+| [`ponytail-review`](skills/ponytail-review/SKILL.md) | Concise, high-signal quality review checking logic, edge cases, and unnecessary complexity. | Code quality review, bloat detection, diff audit |
+| [`context-engineering`](skills/context-engineering/SKILL.md) | Optimizes agent context setup, tool outputs, and session structure when quality degrades. | Context bloat, session hygiene, agent-first CLI design |
+| [`handoff`](skills/handoff/SKILL.md) | Compacts the current session into a crisp handoff document so a fresh agent picks up seamlessly. | Context handoff, session continuation, multi-turn reset |
+| [`skill-creator`](skills/skill-creator/SKILL.md) | End-to-end skill authoring, evaluation, and benchmark measurement workflow. | Creating skills, testing skill triggers, skill optimization |
+| [`humanizer`](skills/humanizer/SKILL.md) | Strips AI-generated writing tells from prose, docs, and commit summaries without altering meaning. | Humanizing docs, removing AI prose patterns, clean writing |
 
 ---
 
@@ -195,6 +214,9 @@ While the upstream ECC project contains nearly 300 general-purpose skills (spann
 | [`egm-resolve`](skills/egm-resolve/SKILL.md) | Ingests flat deficiency reports from concurrent Goldfish reviewers and applies automated fixes. | `/egm-resolve`, apply reviewer fixes, resolve design feedback |
 | [`egm-review`](skills/egm-review/SKILL.md) | Orchestrates the 5-phase EGM Goldfish Review Protocol for design documents and technical plans. | `/egm-review`, design document review, plan stress-testing |
 | [`egm-review-loop`](skills/egm-review-loop/SKILL.md) | Automated multi-agent review loop auditing documents against qualitative standards and structural templates. | `/egm-review-loop`, document audit, template compliance |
+| [`subagent-driven-development`](skills/subagent-driven-development/SKILL.md) | Executes multi-task plans by dispatching fresh subagents per task with two-stage spec and code quality reviews. | Parallel/subagent task execution, two-stage review loops |
+| [`dispatching-parallel-agents`](skills/dispatching-parallel-agents/SKILL.md) | Coordinates concurrent subagents across 2+ independent tasks without shared state conflicts. | Parallel agent fan-out, independent bug/task investigation |
+| [`graphify`](skills/graphify/SKILL.md) | Turns codebases, docs, SQL schemas, and configs into a queryable knowledge graph (`GRAPH_REPORT.md` + GraphRAG). | `/graphify`, codebase knowledge graph, architecture mapping |
 
 ---
 

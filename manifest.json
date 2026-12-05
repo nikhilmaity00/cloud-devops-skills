@@ -250,11 +250,25 @@
       "path": "skills/cloudflare-zero-trust/SKILL.md"
     },
     {
+      "id": "code-simplification",
+      "name": "code-simplification",
+      "category": "Software Engineering & Safe Refactoring",
+      "description": "Simplifies code for clarity. Use when refactoring code for clarity without changing behavior. Use when code works but is harder to read, maintain, or extend than it should be. Use when reviewing code that has accumulated unnecessary complexity. Use when asked to simplify, clean up, or reduce the nesting of a function or module that already works, even when the code is pasted inline and nothing else needs to change.",
+      "path": "skills/code-simplification/SKILL.md"
+    },
+    {
       "id": "codebase-design",
       "name": "codebase-design",
       "category": "Software Engineering & Safe Refactoring",
       "description": "Shared vocabulary for designing deep modules. Use when designing a module's interface, finding deepening opportunities, deciding where a seam goes, and making code testable and AI-navigable.",
       "path": "skills/codebase-design/SKILL.md"
+    },
+    {
+      "id": "context-engineering",
+      "name": "context-engineering",
+      "category": "Token Optimization & LLM Efficiency",
+      "description": "Optimizes agent context setup. Use when starting a new session, when agent output quality degrades, when switching between tasks, or when you need to configure rules files and context for a project.",
+      "path": "skills/context-engineering/SKILL.md"
     },
     {
       "id": "dashboard-builder",
@@ -285,11 +299,32 @@
       "path": "skills/differential-review/SKILL.md"
     },
     {
+      "id": "dispatching-parallel-agents",
+      "name": "dispatching-parallel-agents",
+      "category": "Architecture Design & Multi-Agent Review",
+      "description": "Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies",
+      "path": "skills/dispatching-parallel-agents/SKILL.md"
+    },
+    {
       "id": "docker-patterns",
       "name": "docker-patterns",
       "category": "Containers & Orchestration",
       "description": "Docker and Docker Compose patterns for local development, hardened CLI installer harnesses, container security, networking, volumes, and multi-service orchestration. Use when creating or reviewing Dockerfiles and Compose services, testing installers across Linux distributions, or planning accurate native macOS and Windows validation.",
       "path": "skills/docker-patterns/SKILL.md"
+    },
+    {
+      "id": "domain-modeling",
+      "name": "domain-modeling",
+      "category": "Software Engineering & Safe Refactoring",
+      "description": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.",
+      "path": "skills/domain-modeling/SKILL.md"
+    },
+    {
+      "id": "doubt-driven-development",
+      "name": "doubt-driven-development",
+      "category": "Verification & Testing Gates",
+      "description": "Subjects every non-trivial decision to a fresh-context adversarial review before it stands. Use when you want every assumption cross-examined before proceeding, when stress-testing a plan for hidden failure modes, when correctness matters more than speed, when working in unfamiliar code, when stakes are high (production auth, security-sensitive logic, a high-stakes migration, irreversible operations), or any time a confident output would be cheaper to verify now than to debug later.",
+      "path": "skills/doubt-driven-development/SKILL.md"
     },
     {
       "id": "e2e-testing",
@@ -369,6 +404,20 @@
       "path": "skills/excel-master/SKILL.md"
     },
     {
+      "id": "executing-plans",
+      "name": "executing-plans",
+      "category": "Software Engineering & Safe Refactoring",
+      "description": "Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution, or no subagent tool is available",
+      "path": "skills/executing-plans/SKILL.md"
+    },
+    {
+      "id": "finishing-a-development-branch",
+      "name": "finishing-a-development-branch",
+      "category": "CI/CD & Deployment Strategies",
+      "description": "Use when implementation is complete, all tests pass, and you need to decide how to integrate the work",
+      "path": "skills/finishing-a-development-branch/SKILL.md"
+    },
+    {
       "id": "fix-review",
       "name": "fix-review",
       "category": "Security Auditing & Threat Assessment",
@@ -411,6 +460,13 @@
       "path": "skills/github-ops/SKILL.md"
     },
     {
+      "id": "graphify",
+      "name": "graphify",
+      "category": "Architecture Design & Multi-Agent Review",
+      "description": "Use for any question about a codebase, its architecture, file relationships, or project content — especially when graphify-out/ exists, where the question should be treated as a graphify query first. Turns any input (code, docs, papers, images, videos) into a persistent knowledge graph with god nodes, community detection, and query/path/explain tools.",
+      "path": "skills/graphify/SKILL.md"
+    },
+    {
       "id": "grill-me",
       "name": "grill-me",
       "category": "Software Engineering & Safe Refactoring",
@@ -423,6 +479,13 @@
       "category": "Software Engineering & Safe Refactoring",
       "description": "Relentlessly interview the user to stress-test a plan, decision, or architecture using a branching design tree with recommended options.",
       "path": "skills/grilling/SKILL.md"
+    },
+    {
+      "id": "handoff",
+      "name": "handoff",
+      "category": "Token Optimization & LLM Efficiency",
+      "description": "Compact the current conversation into a handoff document for another agent to pick up.",
+      "path": "skills/handoff/SKILL.md"
     },
     {
       "id": "hashicorp-vault",
@@ -467,6 +530,13 @@
       "path": "skills/homelab-wireguard-vpn/SKILL.md"
     },
     {
+      "id": "humanizer",
+      "name": "humanizer",
+      "category": "Token Optimization & LLM Efficiency",
+      "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says. Use when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dashes everywhere, inflated claims, sales language, stock AI words, bold labels, or filler.",
+      "path": "skills/humanizer/SKILL.md"
+    },
+    {
       "id": "hunt-auth-bypass",
       "name": "hunt-auth-bypass",
       "category": "Identity & Access Management (IAM)",
@@ -493,6 +563,13 @@
       "category": "Identity & Access Management (IAM)",
       "description": "Set up and manage SSO, SCIM provisioning, and MFA for startup teams using Google Workspace, Okta, or Azure AD. Use when centralizing authentication, onboarding SSO, or meeting compliance requirements.",
       "path": "skills/identity-access-management/SKILL.md"
+    },
+    {
+      "id": "improve-codebase-architecture",
+      "name": "improve-codebase-architecture",
+      "category": "Software Engineering & Safe Refactoring",
+      "description": "Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.",
+      "path": "skills/improve-codebase-architecture/SKILL.md"
     },
     {
       "id": "investigate-first",
@@ -535,6 +612,13 @@
       "category": "Identity & Access Management (IAM)",
       "description": "Microsoft 365 / Entra ID red-team attack chain",
       "path": "skills/m365-entra-attack/SKILL.md"
+    },
+    {
+      "id": "mcp-builder",
+      "name": "mcp-builder",
+      "category": "Software Engineering & Safe Refactoring",
+      "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).",
+      "path": "skills/mcp-builder/SKILL.md"
     },
     {
       "id": "megacave",
@@ -600,6 +684,20 @@
       "path": "skills/policy-as-code/SKILL.md"
     },
     {
+      "id": "ponytail",
+      "name": "ponytail",
+      "category": "Token Optimization & LLM Efficiency",
+      "description": "Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands in one read. Use on any coding task (writing, fixing, refactoring, reviewing, choosing dependencies) and when the user says \"ponytail\", \"be lazy\", \"simplest solution\", \"yagni\", or complains about over-engineering or bloat. Levels: lite, full (default), ultra.",
+      "path": "skills/ponytail/SKILL.md"
+    },
+    {
+      "id": "ponytail-review",
+      "name": "ponytail-review",
+      "category": "Token Optimization & LLM Efficiency",
+      "description": "Quality review of a change: is the logic right, is it safe, does it hold under real load, is risky code tested, is it fast enough, and is every line needed. Reads the connected code, not only the diff. Each finding is explained in plain English. Use for \"review this\", \"code review\", \"review the last commit\", \"review my PR\", \"is this over-engineered\", /ponytail-review.",
+      "path": "skills/ponytail-review/SKILL.md"
+    },
+    {
       "id": "postgres-patterns",
       "name": "postgres-patterns",
       "category": "Database & Persistence Operations",
@@ -635,11 +733,25 @@
       "path": "skills/pulsarnav-ui/SKILL.md"
     },
     {
+      "id": "receiving-code-review",
+      "name": "receiving-code-review",
+      "category": "Software Engineering & Safe Refactoring",
+      "description": "Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation",
+      "path": "skills/receiving-code-review/SKILL.md"
+    },
+    {
       "id": "redis-patterns",
       "name": "redis-patterns",
       "category": "Database & Persistence Operations",
       "description": "Redis data structure patterns, caching strategies, distributed locks, rate limiting, pub/sub, and connection management for production applications. Use when adding caching, a distributed lock, rate limiting, or pub/sub with Redis, or when key design needs review.",
       "path": "skills/redis-patterns/SKILL.md"
+    },
+    {
+      "id": "requesting-code-review",
+      "name": "requesting-code-review",
+      "category": "Verification & Testing Gates",
+      "description": "Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
+      "path": "skills/requesting-code-review/SKILL.md"
     },
     {
       "id": "rust-anything",
@@ -698,6 +810,20 @@
       "path": "skills/security-scan/SKILL.md"
     },
     {
+      "id": "skill-creator",
+      "name": "skill-creator",
+      "category": "Token Optimization & LLM Efficiency",
+      "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.",
+      "path": "skills/skill-creator/SKILL.md"
+    },
+    {
+      "id": "subagent-driven-development",
+      "name": "subagent-driven-development",
+      "category": "Architecture Design & Multi-Agent Review",
+      "description": "Use when executing implementation plans with independent tasks in the current session",
+      "path": "skills/subagent-driven-development/SKILL.md"
+    },
+    {
       "id": "supply-chain-risk-auditor",
       "name": "supply-chain-risk-auditor",
       "category": "Security Auditing & Threat Assessment",
@@ -710,6 +836,13 @@
       "category": "Software Engineering & Safe Refactoring",
       "description": "Fix bugs and small behavior changes at the narrowest responsible layer. Use when regression proof, preserved surrounding behavior, and task-relevant tests matter.",
       "path": "skills/surgical-patch/SKILL.md"
+    },
+    {
+      "id": "systematic-debugging",
+      "name": "systematic-debugging",
+      "category": "Software Engineering & Safe Refactoring",
+      "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+      "path": "skills/systematic-debugging/SKILL.md"
     },
     {
       "id": "tdd",
@@ -731,6 +864,13 @@
       "category": "Networking, Homelab & Systems",
       "description": "Evidence-first repo execution workflow for ECC. Use when the user wants a command run, a repo checked, a CI failure debugged, or a narrow fix pushed with exact proof of what was executed and verified.",
       "path": "skills/terminal-ops/SKILL.md"
+    },
+    {
+      "id": "test-value",
+      "name": "test-value",
+      "category": "Verification & Testing Gates",
+      "description": "Improve test value and feedback cost when auditing slow, flaky, redundant or brittle tests; choosing tests during implementation; or reviewing test changes before a commit or PR. Keep ordinary implementation and pre-commit use scoped to the affected behavior, not a repository-wide audit.",
+      "path": "skills/test-value/SKILL.md"
     },
     {
       "id": "threat-modeling",
@@ -761,6 +901,13 @@
       "path": "skills/unslop-ui/SKILL.md"
     },
     {
+      "id": "using-git-worktrees",
+      "name": "using-git-worktrees",
+      "category": "CI/CD & Deployment Strategies",
+      "description": "Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback",
+      "path": "skills/using-git-worktrees/SKILL.md"
+    },
+    {
       "id": "verification-loop",
       "name": "verification-loop",
       "category": "Verification & Testing Gates",
@@ -787,6 +934,13 @@
       "category": "Token Optimization & LLM Efficiency",
       "description": "Authoring guide for agent skills and instructions: context pointers, progressive disclosure, context load vs cognitive load, and verifiable completion criteria.",
       "path": "skills/writing-for-agents/SKILL.md"
+    },
+    {
+      "id": "writing-plans",
+      "name": "writing-plans",
+      "category": "Software Engineering & Safe Refactoring",
+      "description": "Use when you have a spec or requirements for a multi-step task, before touching code",
+      "path": "skills/writing-plans/SKILL.md"
     },
     {
       "id": "zero-trust",
