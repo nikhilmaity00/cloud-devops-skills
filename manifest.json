@@ -642,6 +642,13 @@
       "path": "skills/redis-patterns/SKILL.md"
     },
     {
+      "id": "rust-anything",
+      "name": "rust-anything",
+      "category": "Software Engineering & Safe Refactoring",
+      "description": "Port or migrate TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, C#, PowerShell and Swift to Rust with the rust-anything CLI or MCP tools, from one hot function up to a whole app rewritten as a pure Rust app - profile, plan, bridge one unit at a time, record the original's behavior, port, diff, bench, shadow and gate; batch hot loops so they run in Rust on all cores. Also writes a new CLI app in Rust spec first, checked against cases the user approved. Use when asked to rewrite, port or migrate code or an app to Rust, to plan such a migration, to make slow code faster with Rust, or to build a new command-line tool in Rust.",
+      "path": "skills/rust-anything/SKILL.md"
+    },
+    {
       "id": "saas-authorization",
       "name": "saas-authorization",
       "category": "Identity & Access Management (IAM)",
