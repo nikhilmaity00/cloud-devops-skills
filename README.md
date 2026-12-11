@@ -8,7 +8,7 @@
 
 Modern AI coding agents (such as **Google Antigravity**, **Claude Code**, and **Cursor**) excel when guided by deterministic runbooks, structured checklists, and deep domain context.
 
-While the upstream ECC project contains nearly 300 general-purpose skills (spanning mobile, frontend, social media, ecommerce, legal, etc.), this repository isolates and refines the **133 core skills and 19 specialized agents** strictly relevant to:
+While the upstream ECC project contains nearly 300 general-purpose skills (spanning mobile, frontend, social media, ecommerce, legal, etc.), this repository isolates and refines the **149 core skills and 19 specialized agents** strictly relevant to:
 
 - 🪪 **Identity & Access Management (IAM)** (AWS IAM, Cognito, Enterprise SSO/SCIM, Okta, Entra ID, AD, OAuth/OIDC, access reviews)
 - 🐳 **Containers & Orchestration** (Docker, Kubernetes, lightweight clusters)
@@ -23,6 +23,7 @@ While the upstream ECC project contains nearly 300 general-purpose skills (spann
 - ⚡ **Token Optimization & LLM Efficiency** (Caveman terse modes, token sinks analysis, compressed context delegation)
 - 🎨 **UI & Mobile Design Systems** (PulsarNav dark-theme design language, Material3 components, card layouts)
 - 🐘 **Architecture Design & Multi-Agent Review** (Elephant-Goldfish Model context drafting, isolated adversarial Goldfish reviewers, codebase drift detection)
+- 📄 **Documents, Office & Creative Artifacts** (Word, PDF, PowerPoint, Excel spreadsheets, algorithmic art, brand themes, co-authoring)
 
 ---
 
@@ -133,6 +134,7 @@ While the upstream ECC project contains nearly 300 general-purpose skills (spann
 | [`test-value`](skills/test-value/SKILL.md) | Audits test suites for real bug-catching value vs slow, flaky, redundant, or mock-heavy test bloat. | Test suite audit, flaky/slow test cleanup, high-signal tests |
 | [`doubt-driven-development`](skills/doubt-driven-development/SKILL.md) | Fresh-context adversarial review gate that challenges non-trivial decisions before merging or trusting output. | Adversarial verification, assumption checking, high-risk changes |
 | [`requesting-code-review`](skills/requesting-code-review/SKILL.md) | Pre-merge verification discipline: dispatch focused review before shipping major features or PRs. | Pre-merge review, task completion gate, PR verification |
+| [`webapp-testing`](skills/webapp-testing/SKILL.md) | Toolkit for interacting with and testing local web applications using Playwright and server lifecycle helpers. | Local webapp testing, Playwright scripts, browser screenshots |
 
 ---
 
@@ -158,7 +160,8 @@ While the upstream ECC project contains nearly 300 general-purpose skills (spann
 | [`domain-modeling`](skills/domain-modeling/SKILL.md) | Sharpens domain vocabulary, boundaries, glossaries, and ADRs for complex systems. | Domain vocabulary, bounded contexts, glossary & ADR authoring |
 | [`code-simplification`](skills/code-simplification/SKILL.md) | Simplifies code for clarity and maintainability without changing external behavior. | Complexity reduction, readability cleanup, post-build polish |
 | [`mcp-builder`](skills/mcp-builder/SKILL.md) | Guide for building production-grade MCP (Model Context Protocol) servers in Python or TypeScript. | Custom MCP server creation, tool design, MCP evaluation |
-| [`excel-master`](skills/excel-master/SKILL.md) | Professional spreadsheet design and formatting following Morgan Stanley standards (pure openpyxl, 12 color themes). | Create excel, beautify spreadsheet, export xlsx, Wall Street format |
+| [`academy-guide`](skills/academy-guide/SKILL.md) | Navigates Anthropic Academy courses, tracks, and training resources for Claude and the Claude API. | Anthropic Academy, learning paths, Claude training |
+| [`claude-api`](skills/claude-api/SKILL.md) | Build applications with the Claude API and Anthropic SDKs across Python, TypeScript, and supported runtimes. | Anthropic SDK, Claude API integration, tool use, streaming |
 
 ---
 
@@ -189,6 +192,7 @@ While the upstream ECC project contains nearly 300 general-purpose skills (spann
 | [`handoff`](skills/handoff/SKILL.md) | Compacts the current session into a crisp handoff document so a fresh agent picks up seamlessly. | Context handoff, session continuation, multi-turn reset |
 | [`skill-creator`](skills/skill-creator/SKILL.md) | End-to-end skill authoring, evaluation, and benchmark measurement workflow. | Creating skills, testing skill triggers, skill optimization |
 | [`humanizer`](skills/humanizer/SKILL.md) | Strips AI-generated writing tells from prose, docs, and commit summaries without altering meaning. | Humanizing docs, removing AI prose patterns, clean writing |
+| [`discernment-nudge`](skills/discernment-nudge/SKILL.md) | Appends brief, targeted verification questions after substantive advice or drafts to surface assumptions and missing context. | Decision reflection, assumption check, critical review |
 
 ---
 
@@ -200,6 +204,8 @@ While the upstream ECC project contains nearly 300 general-purpose skills (spann
 | [`prototype`](skills/prototype/SKILL.md) | Rapid throwaway prototyping: 3 switchable UI variants on one route or interactive logic state-machine player. | UI prototyping, layout exploration, state machine verification |
 | [`open-design-agent-kit`](skills/open-design-agent-kit/SKILL.md) | Comprehensive design agent toolkit: UI/UX architecture, layout prototyping, mobile/web design systems, and token generation. | App design, UI styling, frontend components, design systems |
 | [`unslop-ui`](skills/unslop-ui/SKILL.md) | Strip AI-generated UI copy, decorative chrome (eyebrows, badges, dots, edge stripes) and chart clutter from web pages, apps, and dashboards. | UI cleanup, humanize UI copy, strip AI aesthetics, declutter dashboard |
+| [`frontend-design`](skills/frontend-design/SKILL.md) | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing interface. | Frontend aesthetics, typography, layout design, UI polish |
+| [`web-artifacts-builder`](skills/web-artifacts-builder/SKILL.md) | Suite of tools for creating elaborate, multi-component HTML artifacts using React, Tailwind CSS, and shadcn/ui. | Multi-component HTML artifacts, React/Tailwind bundling |
 
 ---
 
@@ -249,6 +255,24 @@ While the upstream ECC project contains nearly 300 general-purpose skills (spann
 | [`supply-chain-risk-auditor`](skills/supply-chain-risk-auditor/SKILL.md) | Trail of Bits supply-chain risk auditor inspecting dependencies, build scripts, and third-party packages. | Supply-chain audit, dependency risk, build script review |
 | [`007`](skills/007/SKILL.md) | Comprehensive Red/Blue team security audit, STRIDE/PASTA threat modeling, OWASP checks, and infrastructure hardening playbook. | Full security review, STRIDE/PASTA, OWASP checklists |
 | [`threat-modeling`](skills/threat-modeling/SKILL.md) | Structured cloud and application threat modeling (STRIDE, data flow diagrams, trust boundaries, and mitigations). | Threat model, trust boundary analysis, architecture risk |
+
+---
+
+### 14. Documents, Office & Creative Artifacts
+
+| Skill | Description | Key Triggers |
+| :--- | :--- | :--- |
+| [`algorithmic-art`](skills/algorithmic-art/SKILL.md) | Creating algorithmic and generative art using p5.js with seeded randomness and interactive parameter exploration. | Generative art, p5.js, flow fields, particle systems |
+| [`brand-guidelines`](skills/brand-guidelines/SKILL.md) | Applies Anthropic's official brand colors and typography to artifacts, slides, and documents. | Anthropic branding, official palette, corporate styling |
+| [`canvas-design`](skills/canvas-design/SKILL.md) | Creates visual art and poster/editorial layouts in `.png` and `.pdf` using structured design philosophy. | Visual posters, PNG/PDF design, editorial canvas |
+| [`doc-coauthoring`](skills/doc-coauthoring/SKILL.md) | Structured three-stage workflow for co-authoring documentation, proposals, technical specs, and decision docs. | Technical specs, RFCs, proposals, collaborative doc drafting |
+| [`docx`](skills/docx/SKILL.md) | Create, read, edit, and manipulate Word documents (`.docx`) with formatting, tables, tracked changes, and templates. | Word documents, `.docx` creation/editing, reports |
+| [`internal-comms`](skills/internal-comms/SKILL.md) | Resources and templates for writing internal communications: status reports, leadership updates, newsletters, and FAQs. | 3P updates, company newsletters, incident/project updates |
+| [`pdf`](skills/pdf/SKILL.md) | Read, extract text/tables, create, merge, split, watermark, and fill forms in PDF files. | PDF extraction, PDF generation, form filling, merging |
+| [`pptx`](skills/pptx/SKILL.md) | Create, read, edit, and convert PowerPoint presentations (`.pptx` / `.potx`) with slide layouts and visual checks. | Slide decks, `.pptx` generation, presentation editing |
+| [`slack-gif-creator`](skills/slack-gif-creator/SKILL.md) | Knowledge and validation utilities for creating animated GIFs optimized for Slack size and dimension limits. | Slack GIFs, animated emoji, custom reaction GIFs |
+| [`theme-factory`](skills/theme-factory/SKILL.md) | Toolkit for styling artifacts (slides, docs, reports, HTML landing pages) with curated or custom themes. | Artifact theming, color/font presets, slide/doc styling |
+| [`xlsx`](skills/xlsx/SKILL.md) | Create, read, edit, clean, and recalculate Excel spreadsheets (`.xlsx`, `.xlsm`, `.csv`, `.tsv`) with `openpyxl` and `pandas`. | Spreadsheets, `.xlsx` creation/editing, formula recalculation |
 
 ---
 
