@@ -1,6 +1,6 @@
 # Cloud & DevOps Skills Repository
 
-> Curated, production-grade AI agent skills and runbooks for Cloud, DevOps, Site Reliability Engineering (SRE), Networking, and Infrastructure automation — trimmed and adapted from [ECC (Everything Claude Code)](https://github.com/affaan-m/ECC.git).
+> Curated, production-grade AI agent skills and runbooks for Cloud, DevOps, Site Reliability Engineering (SRE), Networking, and Infrastructure automation — trimmed and adapted from [ECC (Everything Claude Code)](https://github.com/affaan-m/ECC.git), [anthropics/skills](https://github.com/anthropics/skills), [gstack](https://github.com/garrytan/gstack.git), [pstack](https://github.com/cursor/plugins/tree/main/pstack), and [mattpocock/skills](https://github.com/mattpocock/skills.git).
 
 ---
 
@@ -8,7 +8,7 @@
 
 Modern AI coding agents (such as **Google Antigravity**, **Claude Code**, and **Cursor**) excel when guided by deterministic runbooks, structured checklists, and deep domain context.
 
-While the upstream ECC project contains nearly 300 general-purpose skills (spanning mobile, frontend, social media, ecommerce, legal, etc.), this repository isolates and refines the **149 core skills and 19 specialized agents** strictly relevant to:
+While the upstream ECC project contains nearly 300 general-purpose skills (spanning mobile, frontend, social media, ecommerce, legal, etc.), this repository isolates and refines the **302 core skills and 21 specialized agents** strictly relevant to:
 
 - 🪪 **Identity & Access Management (IAM)** (AWS IAM, Cognito, Enterprise SSO/SCIM, Okta, Entra ID, AD, OAuth/OIDC, access reviews)
 - 🐳 **Containers & Orchestration** (Docker, Kubernetes, lightweight clusters)
@@ -22,6 +22,10 @@ While the upstream ECC project contains nearly 300 general-purpose skills (spann
 - 🛠️ **Software Engineering & Safe Refactoring** (Investigate-first, bounded diffs, surgical patching, safe schema/code migrations)
 - ⚡ **Token Optimization & LLM Efficiency** (Caveman terse modes, token sinks analysis, compressed context delegation)
 - 🎨 **UI & Mobile Design Systems** (PulsarNav dark-theme design language, Material3 components, card layouts)
+- 🧭 **Product Planning, Specs & Workflows** (`gstack` office-hours/autoplan/ship, `pstack` poteto-mode playbooks, `mattpocock` spec-to-tickets & wayfinder)
+- 🌐 **Browser & QA Automation** (Headless/headed browser driving, scraping, cookie import, and skill capture)
+- ✍️ **Writing, Docs & Skill Authoring** (Diataxis docs, diagrams, PDF generation, unslop prose, and skill engineering)
+- 📐 **Engineering Principles (`pstack`)** (24 foundational engineering rigor principles)
 - 🐘 **Architecture Design & Multi-Agent Review** (Elephant-Goldfish Model context drafting, isolated adversarial Goldfish reviewers, codebase drift detection)
 - 📄 **Documents, Office & Creative Artifacts** (Word, PDF, PowerPoint, Excel spreadsheets, algorithmic art, brand themes, co-authoring)
 
@@ -276,6 +280,225 @@ While the upstream ECC project contains nearly 300 general-purpose skills (spann
 
 ---
 
+## Ingested Engineering Suites (`gstack`, `pstack`, `mattpocock/skills`)
+
+> Conflicts resolved with newer-skill precedence: `gstack/retro` over `mattpocock/retro`; `mattpocock/tdd` over `pstack/tdd` and older local `tdd`; `mattpocock/teach` over `pstack/teach`; `mattpocock` updates applied to `grilling`, `prototype`, and `wizard`.
+
+### Containers & Orchestration — Ingested (1)
+
+| Skill | Description |
+| :--- | :--- |
+| [`ubicloud`](skills/ubicloud/SKILL.md) | Run a suite, build or eval on an ephemeral 4-vCPU Ubicloud VM with reaper and watchdog. Use for: run on ubicloud, ubicloud vm, remote test run. (gstack) |
+
+### CI/CD & Deployment Strategies — Ingested (9)
+
+| Skill | Description |
+| :--- | :--- |
+| [`ci-audit`](skills/ci-audit/SKILL.md) | Audit GitHub Actions speed, critical path, runner spend, cache, concurrency, and VM defaults. Use for: ci audit, ci speed, why is ci slow. (gstack) |
+| [`git-guardrails-claude-code`](skills/git-guardrails-claude-code/SKILL.md) | Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. Use when user wants to prevent destructive git operations, add git safety hooks, or block git ... |
+| [`gstack-ship`](skills/gstack-ship/SKILL.md) | Ship it: merge the base, run tests, review the diff, bump VERSION and CHANGELOG, push and create a PR. Use for: ship it, create a pr, push to main. (gstack) |
+| [`land-and-deploy`](skills/land-and-deploy/SKILL.md) | Land and deploy workflow. Use for: merge and deploy, land the pr, ship to production. (gstack) |
+| [`landing-report`](skills/landing-report/SKILL.md) | Read-only queue dashboard for workspace-aware ship. Use for: landing report, version queue, ship queue. (gstack) |
+| [`modernize`](skills/modernize/SKILL.md) | Bring an aging PR onto its current base and decide: MODERNIZE, REWORK or CLOSE. Use for: modernize this pr, rebase this old pr. (gstack) |
+| [`pr`](skills/pr/SKILL.md) | Use when writing a PR body. |
+| [`setup-deploy`](skills/setup-deploy/SKILL.md) | Configure deployment settings for /land-and-deploy. Use for: configure deploy, setup deployment. (gstack) |
+| [`setup-pre-commit`](skills/setup-pre-commit/SKILL.md) | Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. Use when user wants to add pre-commit hooks, set up Husky, configure lint-staged, or add commit-time formatting/... |
+
+### Cloud & Infrastructure Security — Ingested (4)
+
+| Skill | Description |
+| :--- | :--- |
+| [`careful`](skills/careful/SKILL.md) | Safety guardrails for destructive commands (not for general coding cautions). Use for: careful mode, warn before destructive, safety mode. (gstack) |
+| [`freeze`](skills/freeze/SKILL.md) | Restrict file edits to a specific directory for the session. Use for: freeze edits to directory, lock editing scope. (gstack) |
+| [`guard`](skills/guard/SKILL.md) | Full safety mode: destructive command warnings + directory-scoped edits. Use for: full safety mode, guard against mistakes. (gstack) |
+| [`unfreeze`](skills/unfreeze/SKILL.md) | Clear the freeze boundary set by /freeze, allowing edits to all directories again. Use for: unfreeze edits, unlock all directories. (gstack) |
+
+### Observability, Reliability & SRE — Ingested (2)
+
+| Skill | Description |
+| :--- | :--- |
+| [`canary`](skills/canary/SKILL.md) | Post-deploy canary monitoring. Use for: monitor after deploy, canary check. (gstack) |
+| [`devex-review`](skills/devex-review/SKILL.md) | Live developer experience audit. Use for: live dx audit, test developer experience. (gstack) |
+
+### Verification & Testing Gates — Ingested (16)
+
+| Skill | Description |
+| :--- | :--- |
+| [`benchmark`](skills/benchmark/SKILL.md) | Web performance regression detection. Use for: web performance benchmark, check page speed. (gstack) |
+| [`benchmark-checklist`](skills/benchmark-checklist/SKILL.md) | Vet a perf measurement (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before you report or act on it. Use when you run a benchmark or report a speedup or regression you meas... |
+| [`benchmark-models`](skills/benchmark-models/SKILL.md) | Cross-model benchmark for gstack skills. Use for: cross model benchmark, compare claude gpt gemini. (gstack) |
+| [`blast-radius`](skills/blast-radius/SKILL.md) | Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's safe because of by running real code instead of writing it up. Use for 'blast radius of X', 'what could this ... |
+| [`build-check`](skills/build-check/SKILL.md) | Use when coding: run the checks and tests /gstack-ship picks until green. Use for: run the checks, make the tests pass, make it green. (gstack) |
+| [`create-formal-verification-skill`](skills/create-formal-verification-skill/SKILL.md) | Generate a project-local skill that formally verifies the code where a bug costs the most and tests reach the least, in any language, with whichever verification tool fits. Use for /create-formal-verification-skill, "... |
+| [`create-verification-skill`](skills/create-verification-skill/SKILL.md) | Generate a project-local verification skill that drives your app the way a user does — any language, framework, or platform. Use for /create-verification-skill, "make a control skill for this repo", or when a project ... |
+| [`digital-twin`](skills/digital-twin/SKILL.md) | Use when testing or verifying external APIs, webhooks, OAuth, billing, email, multi-service workers without live keys or mocks. Use for: digital twin. (gstack) |
+| [`eval-plan`](skills/eval-plan/SKILL.md) | Preregister a paid eval (bars, arms, decoys, stop rules), dry-run it at zero cost, then run a three-item priced pilot whose spend table gates approval. (gstack) |
+| [`interrogate`](skills/interrogate/SKILL.md) | Use for "interrogate", "adversarial review", "multi-model review", "challenge this", "stress test this code", "find blind spots", or "tear this apart". Adversaries try to break a change or design, and only findings pr... |
+| [`maintain-formal-verification-skill`](skills/maintain-formal-verification-skill/SKILL.md) | Bring a project's formal verification back in line with the code after the code changes: find the commits that touched verified code, update the model, harness, or properties to describe the code as it is now, rerun, ... |
+| [`maintain-verification-skill`](skills/maintain-verification-skill/SKILL.md) | Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per feature, one live session driving every feature, at most one PR of proven corrections. Use for /maintain-veri... |
+| [`qa`](skills/qa/SKILL.md) | Use when you test the site, API, CLI, background jobs, workers, or webhooks and fix bugs (for report-only without edits, use /qa-only). (gstack) |
+| [`qa-only`](skills/qa-only/SKILL.md) | Report browser/API/CLI/job/worker/webhook bugs without editing code (to fix bugs, use /qa). Use for: qa report only, just report bugs. (gstack) |
+| [`statechart`](skills/statechart/SKILL.md) | Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. Report shortest bug paths for TLA+, and plain-English lemma graphs, proof trees, gaps, failing steps, native code, and custom axioms for Lean 4. Us... |
+| [`test-audit`](skills/test-audit/SKILL.md) | Find low-value or duplicate tests and the test-only code they keep alive. Report-only unless you approve a batch. Use for: audit the test suite. (gstack) |
+
+### Software Engineering & Safe Refactoring — Ingested (16)
+
+| Skill | Description |
+| :--- | :--- |
+| [`architect`](skills/architect/SKILL.md) | Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in. Use for /architect, 'architect this', 'design this', or non-trivial work where jumping to code would loc... |
+| [`code-review`](skills/code-review/SKILL.md) | Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating ... |
+| [`correct`](skills/correct/SKILL.md) | Find the mistakes agents keep repeating in this repo and make each one impossible. Try architecture first, then types, then a lint whose error names the fix, then a test, and write docs last. Prove each check fails on... |
+| [`deslop-shared-libs`](skills/deslop-shared-libs/SKILL.md) | Find duplicated utilities and deduplicate shared code in recent work (report-only). Use for: find code worth sharing. (gstack) |
+| [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md) | Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow. |
+| [`health`](skills/health/SKILL.md) | Code quality dashboard: wraps typecheck, lint, tests, and dead-code checks into a weighted 0-10 score over time. Use for: code health check. (gstack) |
+| [`implement`](skills/implement/SKILL.md) | Implement a piece of work based on a spec or set of tickets. |
+| [`implement-spec`](skills/implement-spec/SKILL.md) | Implement the result of /to-spec and /to-tickets in code. |
+| [`migrate-to-shoehorn`](skills/migrate-to-shoehorn/SKILL.md) | Migrate test files from `as` type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn, wants to replace `as` in tests, or needs partial test data. |
+| [`no-comments`](skills/no-comments/SKILL.md) | Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints. |
+| [`port`](skills/port/SKILL.md) | Plan capped migration slices, track trunk drift, verify base syncs, and run isolated mutation audits for large rewrites. Use for /port. (gstack) |
+| [`research`](skills/research/SKILL.md) | Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated t... |
+| [`retro`](skills/retro/SKILL.md) | Weekly engineering retrospective. Use for: weekly retro, what did we ship. (gstack) |
+| [`review`](skills/review/SKILL.md) | Use when you review a diff before it lands: local changes, a branch or a PR. Use for: review my changes, look over my diff, review this pr. (gstack) |
+| [`setup-ts-deep-modules`](skills/setup-ts-deep-modules/SKILL.md) | Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-point files. User-invoked. |
+| [`typescript-best-practices`](skills/typescript-best-practices/SKILL.md) | TypeScript best practices. Use when reading or editing any .ts or .tsx file. |
+
+### UI & Mobile Design Systems — Ingested (12)
+
+| Skill | Description |
+| :--- | :--- |
+| [`design-consultation`](skills/design-consultation/SKILL.md) | Design consultation: researches your space, proposes a complete design system, and previews fonts and colors. Use for: design system, create a brand. (gstack) |
+| [`design-html`](skills/design-html/SKILL.md) | Design finalization: generates production-quality Pretext-native HTML/CSS. Use for: build the design, code the mockup, make design real. (gstack) |
+| [`design-motion`](skills/design-motion/SKILL.md) | Design motion: animate UI in code, or loop an approved design as MP4/GIF. Use for: animate this component, animate this design. (gstack) |
+| [`design-review`](skills/design-review/SKILL.md) | Designer's eye QA: fixes live visual/spacing issues; --build checks UI while you build it (for plans, use /plan-design-review; not 1-line tweaks). (gstack) |
+| [`design-shotgun`](skills/design-shotgun/SKILL.md) | Design shotgun: generate AI design variants, open a comparison board, get feedback, iterate. Use for: explore design variants, build working versions. (gstack) |
+| [`design-taste`](skills/design-taste/SKILL.md) | Measure a URL or image into a taste specimen canvas with verified tokens and DESIGN.md. (gstack) |
+| [`ios-clean`](skills/ios-clean/SKILL.md) | Remove the DebugBridge SPM package and all #if DEBUG wiring from an iOS app. Use for: clean the ios debug bridge, remove debugbridge. (gstack) |
+| [`ios-design-review`](skills/ios-design-review/SKILL.md) | Visual design audit for iOS apps on real hardware. Use for: review the ios design, audit the iphone app visuals. (gstack) |
+| [`ios-fix`](skills/ios-fix/SKILL.md) | Autonomous iOS bug fixer. Use for: fix this ios bug, patch the iphone app. (gstack) |
+| [`ios-qa`](skills/ios-qa/SKILL.md) | Live-device iOS QA for SwiftUI apps. Use for: ios qa, test the iphone app, test the ipad app. (gstack) |
+| [`ios-sync`](skills/ios-sync/SKILL.md) | Regenerate the iOS debug bridge against the latest upstream gstack templates. Use for: resync the ios debug bridge, regenerate ios accessors. (gstack) |
+| [`make-bot-ui`](skills/make-bot-ui/SKILL.md) | Use when building a custom UI (page, dashboard, buttons) that should wake a Grok Bot over a webhook, when the user must provide a webhook sender key, or when exposing that UI on Tailscale. |
+
+### Architecture Design & Multi-Agent Review — Ingested (12)
+
+| Skill | Description |
+| :--- | :--- |
+| [`arena`](skills/arena/SKILL.md) | Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it. Use for /arena, 'arena this', 'throw it in the arena', or when one attempt at a non-trivial artifact would lo... |
+| [`captain`](skills/captain/SKILL.md) | Control a crew of coding agents (/crew): lanes send READY; controller merges trains, keeps the digest, and fixes flakes. Use for: captain, crew. (gstack) |
+| [`chief-of-staff`](skills/chief-of-staff/SKILL.md) | Delegate the work to fresh subagents and remember what it taught you in a dated wiki, so the next session picks up the thread. |
+| [`claude-handoff`](skills/claude-handoff/SKILL.md) | Hand the current conversation off to a fresh background agent that picks up the work immediately. |
+| [`codex`](skills/codex/SKILL.md) | OpenAI Codex CLI wrapper: three modes. Use for: codex review, second opinion, outside voice challenge. (gstack) |
+| [`context-restore`](skills/context-restore/SKILL.md) | Restore working context from /context-save. Use for: resume where i left off, restore context, where was i. (gstack) |
+| [`context-save`](skills/context-save/SKILL.md) | Save working context. Use for: save progress, save state, save my work, context save. (gstack) |
+| [`learn`](skills/learn/SKILL.md) | Manage project learnings. Use for: show learnings, learn my taste. (gstack) |
+| [`runaway-stopper`](skills/runaway-stopper/SKILL.md) | Find runaway Capy threads and subagents, stop or rotate them safely, and prevent repeats. Use for: find runaway threads, stop runaway jobs. (gstack) |
+| [`setup-gbrain`](skills/setup-gbrain/SKILL.md) | Set up gbrain: install the CLI, initialize a PGLite or Supabase brain, register MCP and trust. Use for: setup gbrain, install gbrain, connect gbrain. (gstack) |
+| [`swarm`](skills/swarm/SKILL.md) | Fan out N parallel workers, drain them, and return one report. Use for /swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration. |
+| [`sync-gbrain`](skills/sync-gbrain/SKILL.md) | Keep gbrain current with this repo and refresh agent search guidance in CLAUDE.md and AGENTS.md. Use for: sync gbrain, refresh gbrain, reindex repo. (gstack) |
+
+### Product Planning, Specs & Workflows — Ingested (37)
+
+| Skill | Description |
+| :--- | :--- |
+| [`ask-matt`](skills/ask-matt/SKILL.md) | Ask which skill or flow fits your situation. A router over the skills in this repo. |
+| [`automate-me`](skills/automate-me/SKILL.md) | Use for "automate me", "create/update/refresh my -mode skill", "turn/capture my preferences or working style into a skill", or wanting agents to follow how the user works. Drafts or revises a personal -mode skill via ... |
+| [`autoplan`](skills/autoplan/SKILL.md) | Auto-review pipeline for feature plans/RFCs before coding: CEO, design, eng, DX (for PR code diffs, use /review). Use for: autoplan, review plan. (gstack) |
+| [`bro`](skills/bro/SKILL.md) | Restate the last message in plain human language, with no jargon. |
+| [`figure-it-out`](skills/figure-it-out/SKILL.md) | Design an auditable playbook when no narrower one fits: a large migration, an ambitious multi-part change, or work a human reviews after stepping away. Scales rigor to the task, runs a hypothesis loop, and logs decisi... |
+| [`grill-with-docs`](skills/grill-with-docs/SKILL.md) | A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go. |
+| [`gstack`](skills/gstack/SKILL.md) | Picks the right gstack skill: planning, review, QA, shipping, docs, security or design. Use for: gstack, which gstack skill, route this with gstack. (gstack) |
+| [`gstack-upgrade`](skills/gstack-upgrade/SKILL.md) | Upgrade gstack to the latest version. Use for: upgrade gstack, update gstack version. (gstack) |
+| [`how`](skills/how/SKILL.md) | Use for "how does X work", code walkthroughs before changing something, and placement / ownership / layering questions ("where should this live", "which package owns this", "is this the right layer"). Explains subsyst... |
+| [`in-your-own-words`](skills/in-your-own-words/SKILL.md) | Restate in your own words what you think the user's goals are and what problem they're trying to solve. Use for /in-your-own-words. |
+| [`ketchup`](skills/ketchup/SKILL.md) | Catch the user up on what changed in this chat since their last message, in plain words and small visuals. List every item waiting on them with what they need to decide it from the reply alone. Use for /ketchup. |
+| [`ketchup-video`](skills/ketchup-video/SKILL.md) | Catch the user up like /ketchup, with a short subtitled video of slides for what happened and the waiting calls as text under it. Use for /ketchup-video. |
+| [`loop-me`](skills/loop-me/SKILL.md) | Grill me about specs for the workflows I want to build, within this workspace. |
+| [`office-hours`](skills/office-hours/SKILL.md) | YC Office Hours: Startup mode (product/demand validation) and Builder mode (side-project/OSS ideation to design doc); not for narrow code/schema Q&A. (gstack) |
+| [`plan-ceo-review`](skills/plan-ceo-review/SKILL.md) | CEO/founder-mode plan review. Use for: think bigger, expand scope, strategy review. (gstack) |
+| [`plan-design-review`](skills/plan-design-review/SKILL.md) | Designer's eye plan review (interactive; for live-UI visual fixes, use /design-review). Use for: design plan review, review ux plan. (gstack) |
+| [`plan-devex-review`](skills/plan-devex-review/SKILL.md) | Interactive developer experience plan review. Use for: developer experience review, dx plan review. (gstack) |
+| [`plan-eng-review`](skills/plan-eng-review/SKILL.md) | Use when planning a feature or reviewing a plan: locks in architecture, data flow, edge cases, tests. Use for: plan a feature, review architecture. (gstack) |
+| [`plan-tune`](skills/plan-tune/SKILL.md) | Self-tuning question sensitivity + developer psychographic for gstack (v1: observational). Use for: tune questions, stop asking me that. (gstack) |
+| [`poteto-help`](skills/poteto-help/SKILL.md) | Guides users through pstack setup, /poteto-mode, and picking the skill, playbook, or principle for a task. Type /poteto-help with a question. |
+| [`poteto-mode`](skills/poteto-mode/SKILL.md) | poteto's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for poteto, /poteto-mode, or requests to work in this style. |
+| [`recall`](skills/recall/SKILL.md) | Reconstruct your recent working context from your own chat history, live state, and the shared record (user reports, prior fixes, incidents), then hand back a tight current-state brief. Use for 'recall my work on X', ... |
+| [`reflect`](skills/reflect/SKILL.md) | Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill. Use when the user says reflect. |
+| [`reframe`](skills/reframe/SKILL.md) | Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them. Use for /reframe. |
+| [`setup-matt-pocock-skills`](skills/setup-matt-pocock-skills/SKILL.md) | Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills. |
+| [`setup-pstack`](skills/setup-pstack/SKILL.md) | Configure which models pstack uses per role and at what reasoning budget. Detects your available models and writes an always-applied rule that overrides the skill defaults. Use for /setup-pstack, "configure pstack mod... |
+| [`sharpen`](skills/sharpen/SKILL.md) | Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen. |
+| [`software-factory`](skills/software-factory/SKILL.md) | Shared language for designing a software factory: the tasks it runs and the services it plugs into. |
+| [`spec`](skills/spec/SKILL.md) | Turn vague intent into a precise, executable spec in five phases. Use for: spec this out, file an issue, write up a ticket. (gstack) |
+| [`teach`](skills/teach/SKILL.md) | Teach the user a new skill or concept, within this workspace. |
+| [`to-questionnaire`](skills/to-questionnaire/SKILL.md) | Turn a decision you can't fully answer into a questionnaire for someone else to fill in. |
+| [`to-spec`](skills/to-spec/SKILL.md) | Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. |
+| [`to-tickets`](skills/to-tickets/SKILL.md) | Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native bloc... |
+| [`triage`](skills/triage/SKILL.md) | Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs. |
+| [`wait-what`](skills/wait-what/SKILL.md) | Stop. That last message did not land: re-pitch it. |
+| [`wayfinder`](skills/wayfinder/SKILL.md) | Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear. |
+| [`why`](skills/why/SKILL.md) | Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Returns a cited read on decisions and tradeoffs. Use how for runtime behavior. |
+
+### Browser & QA Automation — Ingested (6)
+
+| Skill | Description |
+| :--- | :--- |
+| [`browse`](skills/browse/SKILL.md) | Drive a real browser via Aside: open pages, click flows, take screenshots, check console. Use for: browse a page, open this url, take page screenshot. (gstack) |
+| [`open-gstack-browser`](skills/open-gstack-browser/SKILL.md) | Launch GStack Browser: AI-controlled Chromium with the sidebar extension baked in. Use for: open gstack browser, launch chromium. (gstack) |
+| [`pair-agent`](skills/pair-agent/SKILL.md) | Pair a remote AI agent with your browser. Use for: pair with agent, connect remote agent. (gstack) |
+| [`scrape`](skills/scrape/SKILL.md) | Pull data from a web page through the Aside browser (your real, already signed-in sessions). Use for: scrape this page, get data from, pull from. (gstack) |
+| [`setup-browser-cookies`](skills/setup-browser-cookies/SKILL.md) | Import cookies from your real Chromium browser into the headless browse session. Use for: import browser cookies, login to test site. (gstack) |
+| [`skillify`](skills/skillify/SKILL.md) | Codify the most recent successful /scrape flow into a permanent browser-skill on disk. Use for: skillify, codify this scrape, save this scrape. (gstack) |
+
+### Writing, Docs & Skill Authoring — Ingested (14)
+
+| Skill | Description |
+| :--- | :--- |
+| [`diagram`](skills/diagram/SKILL.md) | Turn English or mermaid into a diagram triplet: source, editable .excalidraw file, and rendered SVG + PNG. Use for: make a diagram, draw a diagram. (gstack) |
+| [`document-generate`](skills/document-generate/SKILL.md) | Generate missing documentation from scratch for a feature, module, or entire project. Use for: write docs for this, generate documentation. (gstack) |
+| [`document-release`](skills/document-release/SKILL.md) | Release documentation audit. Use for: update docs after ship, document what changed. (gstack) |
+| [`make-pdf`](skills/make-pdf/SKILL.md) | Read first before any PDF (skip ReportLab, WeasyPrint or fpdf): one command turns markdown into a PDF. Use for: create pdf, write pdf, export pdf. (gstack) |
+| [`no-prose`](skills/no-prose/SKILL.md) | Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use for /no-prose. |
+| [`perfect-docs`](skills/perfect-docs/SKILL.md) | The target state for a library's documentation site: quick starts, Learn, Guides and Reference, one home per fact, concepts taught in learning-graph order, every code example checked against the source, every export c... |
+| [`scaffold-exercises`](skills/scaffold-exercises/SKILL.md) | Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. Use when user wants to scaffold exercises, create exercise stubs, or set up a new course section. |
+| [`show-me-your-work`](skills/show-me-your-work/SKILL.md) | Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, result). Local by default; commit it when a reviewer needs the trail to trust the result.... |
+| [`technical-writing`](skills/technical-writing/SKILL.md) | Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR d... |
+| [`unslop`](skills/unslop/SKILL.md) | Cut AI tells from any writing. |
+| [`write-skill`](skills/write-skill/SKILL.md) | Write or slim an agent skill without bloat: edit ladder, levels, drift and size checks, full diets. Use for: write a skill, improve this skill. (gstack) |
+| [`writing-beats`](skills/writing-beats/SKILL.md) | Writing, exploit; assemble raw material into a journey of beats, grounding each term before a beat leans on it. |
+| [`writing-fragments`](skills/writing-fragments/SKILL.md) | Writing, explore: mine raw fragments, no structure yet. |
+| [`writing-shape`](skills/writing-shape/SKILL.md) | Writing, exploit: shape raw material into an article, paragraph by paragraph. |
+
+### Engineering Principles (pstack) — Ingested (24)
+
+| Skill | Description |
+| :--- | :--- |
+| [`principle-attack-the-premise`](skills/principle-attack-the-premise/SKILL.md) | Apply when two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before you write another fix that assumes it. |
+| [`principle-boundary-discipline`](skills/principle-boundary-discipline/SKILL.md) | Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions. |
+| [`principle-build-the-lever`](skills/principle-build-the-lever/SKILL.md) | Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill your subagents follow) instead of working by han... |
+| [`principle-encode-lessons-in-structure`](skills/principle-encode-lessons-in-structure/SKILL.md) | Apply when you catch yourself writing the same instruction a second time, or notice a recurring correction. Encode the rule as a lint, metadata flag, runtime check, or script instead of more text. |
+| [`principle-exhaust-the-design-space`](skills/principle-exhaust-the-design-space/SKILL.md) | Apply when facing a novel UI interaction or architectural decision with no precedent in the codebase. Build 2-3 competing prototypes and compare side by side before committing. |
+| [`principle-experience-first`](skills/principle-experience-first/SKILL.md) | Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenience; ship fewer polished features over more rough ones. |
+| [`principle-explain-the-number`](skills/principle-explain-the-number/SKILL.md) | Apply before you measure, and before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured somethin... |
+| [`principle-fix-root-causes`](skills/principle-fix-root-causes/SKILL.md) | Apply when debugging. Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate. |
+| [`principle-foundational-thinking`](skills/principle-foundational-thinking/SKILL.md) | Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious. |
+| [`principle-guard-the-context-window`](skills/principle-guard-the-context-window/SKILL.md) | Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread, not raw payloads. |
+| [`principle-laziness-protocol`](skills/principle-laziness-protocol/SKILL.md) | Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. Bias toward deletion and the smallest change that solves the problem. |
+| [`principle-make-operations-idempotent`](skills/principle-make-operations-idempotent/SKILL.md) | Apply when designing commands, lifecycle steps, or processing loops that run amid crashes, restarts, and retries. Converge to the same end state regardless of partial prior runs. |
+| [`principle-migrate-callers-then-delete-legacy-apis`](skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) | Apply when introducing a new internal API while old callers still exist. Migrate callers and delete the old API in the same wave instead of preserving compatibility layers. |
+| [`principle-minimize-reader-load`](skills/principle-minimize-reader-load/SKILL.md) | Apply when reviewing or shaping code that's hard to trace. Count layers between question and answer, and hidden state in the reader's head; collapse one-caller wrappers and shrink mutable scope. |
+| [`principle-model-the-domain`](skills/principle-model-the-domain/SKILL.md) | Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files. |
+| [`principle-never-block-on-the-human`](skills/principle-never-block-on-the-human/SKILL.md) | Apply when tempted to ask 'should I do X?' on reversible work. |
+| [`principle-outcome-oriented-execution`](skills/principle-outcome-oriented-execution/SKILL.md) | Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code. |
+| [`principle-prove-it-works`](skills/principle-prove-it-works/SKILL.md) | Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.' |
+| [`principle-redesign-from-first-principles`](skills/principle-redesign-from-first-principles/SKILL.md) | Apply when integrating a new requirement into an existing design. |
+| [`principle-separate-before-serializing-shared-state`](skills/principle-separate-before-serializing-shared-state/SKILL.md) | Apply when concurrent actors might write to the same file, branch, key, or state object. Eliminate the sharing first; serialize structurally only when one shared writer is a real invariant. |
+| [`principle-sequence-verifiable-units`](skills/principle-sequence-verifiable-units/SKILL.md) | Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small units that each end in a verifiable state, check each before the next, and order deliver... |
+| [`principle-subtract-before-you-add`](skills/principle-subtract-before-you-add/SKILL.md) | Apply when sequencing an addition, refactor, or rewrite. Remove dead code, redundant validators, and stub references first, then build on the simpler base. |
+| [`principle-test-behavior-not-implementation`](skills/principle-test-behavior-not-implementation/SKILL.md) | Apply when you write, change, or keep a test. Assert what the code's users can observe, so that the test fails when that behavior breaks and keeps passing when only the internals change. |
+| [`principle-type-system-discipline`](skills/principle-type-system-discipline/SKILL.md) | Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust ... |
+
+---
+
 ## Included DevOps Specialist Agents
 
 Located in [`agents/`](agents/):
@@ -299,6 +522,8 @@ Located in [`agents/`](agents/):
 17. **`style.md`** (`egm-style`): Technical copy editor focused on clarity, precision, brevity, objective framing, and removing fluff.
 18. **`synthesizer.md`** (`egm-synthesizer`): Intermediate compiler and aggregator coordinating parallel Goldfish reviewers and compiling deliverable reports.
 19. **`zoom_out.md`** (`egm-zoom-out`): Skeptical architect persona focused on high-altitude simplicity, minimalism, YAGNI, and codebase reuse.
+20. **`comment-sicko.md`**: Adversarial comment & workaround auditor paired with `no-comments`.
+21. **`poteto-agent.md`**: Rigorous delegate subagent persona for `poteto-mode` playbooks.
 
 ---
 
