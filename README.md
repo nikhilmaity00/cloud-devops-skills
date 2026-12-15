@@ -529,48 +529,58 @@ Located in [`agents/`](agents/):
 
 ## Installation & Usage
 
-### Option 1: Use with Google Antigravity (AGY)
+Install once for all projects, with one shared source for Codex and Antigravity:
 
-#### Workspace-Level (Project Specific)
-Symlink or copy the `skills/` folder into your project's `.agents/skills` directory:
-
-```bash
-mkdir -p /path/to/my-project/.agents
-ln -s /home/nikhil/Projects/cloud-devops-skills/skills /path/to/my-project/.agents/skills
+```powershell
+python scripts/install_skills.py --dry-run
+python scripts/install_skills.py
 ```
 
-#### Global-Level (All Projects on Machine)
-To make all Cloud & DevOps skills available globally across all projects in Antigravity:
+On macOS or Linux, use `./install.sh` (requires Python 3). The default target is
+`shared`; `--target codex` and `--target antigravity` use the same shared installation.
 
-```bash
-mkdir -p ~/.gemini/antigravity-cli/skills
-cp -r /home/nikhil/Projects/cloud-devops-skills/skills/* ~/.gemini/antigravity-cli/skills/
+Repository skills are linked into `~/.agents/skills/<name>`. Codex reads that
+location directly. `~/.gemini/config/skills` points to the same collection for
+Antigravity App, CLI, and IDE compatibility. Windows uses directory junctions;
+macOS and Linux use symbolic links. Keep this checkout at its installed location.
+Edits and updates to existing repository skills are immediately available through
+these links. Run the installer after pulling to register newly added skills.
+
+To also share the collection with Claude Code and Cursor:
+
+```powershell
+python scripts/install_skills.py --target all
 ```
 
-### Option 2: Use with Claude Code
+`--target claude` or `--target cursor` adds just that tool's compatibility link.
+These links expose the same files; they do not create independent agent copies.
+Skills that require tools or plugins still need those capabilities in the agent
+where you invoke them. Application-managed built-in skills and plugins stay
+separate.
 
-#### Workspace-Level
-```bash
-mkdir -p /path/to/my-project/.claude
-ln -s /home/nikhil/Projects/cloud-devops-skills/skills /path/to/my-project/.claude/skills
+The installer imports local-only skills from the selected agents, archives legacy
+Codex and Antigravity copies, and preserves Codex's `.system` directory. It compares
+all skill files, ignoring Git newline conversion and runtime caches. If installed
+versions differ, it stops before changing files. To choose repository versions:
+
+```powershell
+python scripts/install_skills.py --target all --prefer-repository --dry-run
+python scripts/install_skills.py --target all --prefer-repository
 ```
 
-#### Global-Level
-```bash
-mkdir -p ~/.claude/skills
-cp -r /home/nikhil/Projects/cloud-devops-skills/skills/* ~/.claude/skills/
-```
+Previous folders, conflict details, and a move journal are retained under
+`~/.agents/skill-backups/<timestamp>/`. Local-only conflicts require manual
+reconciliation; `--prefer-repository` does not discard them. Backups are outside
+skill discovery folders. Rerunning an unchanged installation makes no changes.
 
-### Using the Automated Installer
+Reload skills or restart the agent after migration. Codex and Antigravity support
+shared global discovery; see the [Codex skill documentation](https://learn.chatgpt.com/docs/build-skills)
+and [Antigravity skill documentation](https://antigravity.google/docs/skills/).
 
-You can also run the bundled installer script:
-
-```bash
-cd /home/nikhil/Projects/cloud-devops-skills
-./install.sh --target antigravity --scope global
-# or
-./install.sh --target claude --scope global
-```
+For an explicitly project-specific installation, link this repository's `skills/`
+folder to `<project>/.agents/skills`, or run
+`python scripts/install_skills.py --scope project --project-dir /path/to/project`.
+Global installation is recommended when skills should be available in every project.
 
 ---
 
