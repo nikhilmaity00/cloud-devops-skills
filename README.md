@@ -8,7 +8,7 @@
 
 Modern AI coding agents (such as **Google Antigravity**, **Claude Code**, and **Cursor**) excel when guided by deterministic runbooks, structured checklists, and deep domain context.
 
-While the upstream ECC project contains nearly 300 general-purpose skills (spanning mobile, frontend, social media, ecommerce, legal, etc.), this repository isolates and refines the **302 core skills and 21 specialized agents** strictly relevant to:
+While the upstream ECC project contains nearly 300 general-purpose skills (spanning mobile, frontend, social media, ecommerce, legal, etc.), this repository isolates and refines the **303 core skills and 21 specialized agents** strictly relevant to:
 
 - 🪪 **Identity & Access Management (IAM)** (AWS IAM, Cognito, Enterprise SSO/SCIM, Okta, Entra ID, AD, OAuth/OIDC, access reviews)
 - 🐳 **Containers & Orchestration** (Docker, Kubernetes, lightweight clusters)
@@ -101,6 +101,7 @@ While the upstream ECC project contains nearly 300 general-purpose skills (spann
 | [`flox-environments`](skills/flox-environments/SKILL.md) | Declarative, reproducible Nix-based developer environments and system toolchain management. | Hermetic dev environments, package pinning without root |
 | [`terminal-ops`](skills/terminal-ops/SKILL.md) | Evidence-first terminal execution, CI failure debugging, environment verification, and log capture. | CI log inspection, bash troubleshooting, diagnostic runs |
 | [`terminal-opener`](skills/terminal-opener/SKILL.md) | Reusable launcher plan for launching background processes in visible terminal windows. | Interactive debugging, persistent terminal execution |
+| [`powershell-expert`](skills/powershell-expert/SKILL.md) | Develop PowerShell scripts, tools, modules, and GUIs (WinForms/WPF) following Microsoft best practices and PowerShell Gallery conventions. | PowerShell scripting, cmdlet/module design, WinForms/WPF GUIs |
 
 ---
 
